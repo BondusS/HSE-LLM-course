@@ -1,0 +1,232 @@
+[
+  {
+    "dir": "activation_offload",
+    "name": "activation_offload",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "RuntimeError"
+  },
+  {
+    "dir": "baseline",
+    "name": "baseline",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "OutOfMemoryError"
+  },
+  {
+    "dir": "baseline.stale",
+    "name": "baseline",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "OutOfMemoryError"
+  },
+  {
+    "dir": "baseline_16x4",
+    "name": "baseline_16x4",
+    "status": null,
+    "tokens_per_second": 7154.033233372367,
+    "peak_allocated_gib": 24.198651790618896,
+    "validation_loss": 6.5442271529840434,
+    "optimizer_steps": 376,
+    "error_type": null
+  },
+  {
+    "dir": "batch_64x1",
+    "name": "batch_64x1",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "OutOfMemoryError"
+  },
+  {
+    "dir": "batch_8x8",
+    "name": "batch_8x8",
+    "status": null,
+    "tokens_per_second": 7809.439345800528,
+    "peak_allocated_gib": 15.687140941619873,
+    "validation_loss": 8.084928444039775,
+    "optimizer_steps": 122,
+    "error_type": null
+  },
+  {
+    "dir": "ckpt_offload",
+    "name": "ckpt_offload",
+    "status": null,
+    "tokens_per_second": 2843.5936630854403,
+    "peak_allocated_gib": 16.44847822189331,
+    "validation_loss": 9.194871711463822,
+    "optimizer_steps": 42,
+    "error_type": null
+  },
+  {
+    "dir": "fa2_compile",
+    "name": "fa2_compile",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "BackendCompilerFailed"
+  },
+  {
+    "dir": "fa2_liger",
+    "name": "fa2_liger",
+    "status": null,
+    "tokens_per_second": 8002.624201104067,
+    "peak_allocated_gib": 24.882648468017578,
+    "validation_loss": 8.051326022231095,
+    "optimizer_steps": 124,
+    "error_type": null
+  },
+  {
+    "dir": "flash_attn2",
+    "name": "flash_attn2",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "OutOfMemoryError"
+  },
+  {
+    "dir": "flash_attn2_16x4",
+    "name": "flash_attn2_16x4",
+    "status": null,
+    "tokens_per_second": 7670.850872411854,
+    "peak_allocated_gib": 23.27859115600586,
+    "validation_loss": 8.11832741906188,
+    "optimizer_steps": 119,
+    "error_type": null
+  },
+  {
+    "dir": "grad_ckpt",
+    "name": "grad_ckpt",
+    "status": null,
+    "tokens_per_second": 5447.295243041804,
+    "peak_allocated_gib": 17.38603925704956,
+    "validation_loss": 8.283750505763813,
+    "optimizer_steps": 84,
+    "error_type": null
+  },
+  {
+    "dir": "liger",
+    "name": "liger",
+    "status": null,
+    "tokens_per_second": 6829.4484491042895,
+    "peak_allocated_gib": 26.81969118118286,
+    "validation_loss": 8.17474365301159,
+    "optimizer_steps": 102,
+    "error_type": null
+  },
+  {
+    "dir": "offload_fa2_16x4",
+    "name": "offload_fa2_16x4",
+    "status": null,
+    "tokens_per_second": 1021.058404371735,
+    "peak_allocated_gib": 11.807903289794922,
+    "validation_loss": 11.186048056005411,
+    "optimizer_steps": 14,
+    "error_type": null
+  },
+  {
+    "dir": "pack_fa2_liger",
+    "name": "pack_fa2_liger",
+    "status": null,
+    "tokens_per_second": 21823.756881766523,
+    "peak_allocated_gib": 16.913743019104004,
+    "validation_loss": 7.859590127124125,
+    "optimizer_steps": 120,
+    "error_type": null
+  },
+  {
+    "dir": "pack_fa2_liger_300s",
+    "name": "pack_fa2_liger",
+    "status": null,
+    "tokens_per_second": 21847.188142944506,
+    "peak_allocated_gib": 16.913743019104004,
+    "validation_loss": 5.489175746618383,
+    "optimizer_steps": 409,
+    "error_type": null
+  },
+  {
+    "dir": "pack_fa2_liger_bs32",
+    "name": "pack_fa2_liger_bs32",
+    "status": null,
+    "tokens_per_second": 23618.46580327449,
+    "peak_allocated_gib": 24.064871311187744,
+    "validation_loss": 7.819493867878133,
+    "optimizer_steps": 131,
+    "error_type": null
+  },
+  {
+    "dir": "pack_fa2_liger_bs32_300s",
+    "name": "pack_fa2_liger_bs32",
+    "status": null,
+    "tokens_per_second": 23636.318032905972,
+    "peak_allocated_gib": 24.070327281951904,
+    "validation_loss": 5.358500699533788,
+    "optimizer_steps": 442,
+    "error_type": null
+  },
+  {
+    "dir": "packing",
+    "name": "packing",
+    "status": null,
+    "tokens_per_second": 19401.138747006804,
+    "peak_allocated_gib": 23.729408264160156,
+    "validation_loss": 7.999820006040914,
+    "optimizer_steps": 109,
+    "error_type": null
+  },
+  {
+    "dir": "padding_free_fa2",
+    "name": "padding_free_fa2",
+    "status": null,
+    "tokens_per_second": 17627.699244638665,
+    "peak_allocated_gib": 15.090423583984375,
+    "validation_loss": 7.041541243538225,
+    "optimizer_steps": 277,
+    "error_type": null
+  },
+  {
+    "dir": "padding_free_sdpa",
+    "name": "padding_free_sdpa",
+    "status": null,
+    "tokens_per_second": 13852.632514895578,
+    "peak_allocated_gib": 15.612800598144531,
+    "validation_loss": 7.440092576299282,
+    "optimizer_steps": 218,
+    "error_type": null
+  },
+  {
+    "dir": "torch_compile",
+    "name": "torch_compile",
+    "status": "failed",
+    "tokens_per_second": null,
+    "peak_allocated_gib": null,
+    "validation_loss": null,
+    "optimizer_steps": null,
+    "error_type": "BackendCompilerFailed"
+  },
+  {
+    "dir": "torch_compile_16x4",
+    "name": "torch_compile_16x4",
+    "status": null,
+    "tokens_per_second": null,
+    "peak_allocated_gib": 15.617805004119873,
+    "validation_loss": 11.234640002641028,
+    "optimizer_steps": 1,
+    "error_type": null
+  }
+]

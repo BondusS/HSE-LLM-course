@@ -1,0 +1,209 @@
+GPU: NVIDIA A100-PCIE-40GB  memory=39.5 GiB
+flash_attn: ok
+liger_kernel: ok
+
+=== baseline_16x4  (300s) ===
+/usr/bin/python3 /root/hw2/train.py --config baseline_16x4 --seconds 300 --output-dir /root/hw2/results/baseline_16x4
+{"event": "start", "name": "baseline_16x4", "attention": "sdpa", "requested_seconds": 300.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 9.573215869255364, "step_seconds": 0.7791278744116426, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 17.551598650868982, "step_seconds": 0.922014151699841, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1714, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 25.01525559509173, "step_seconds": 0.7471734271384776, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9335, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 32.33601330500096, "step_seconds": 0.6698527848348022, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0788, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 39.33244562288746, "step_seconds": 0.6372240888886154, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0808, 'grad_norm': 1.6640625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 47.830743845086545, "step_seconds": 0.9921981282532215, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5925, 'grad_norm': 1.0625, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 55.4283088282682, "step_seconds": 0.8295787661336362, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4672, 'grad_norm': 1.34375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 63.10844959691167, "step_seconds": 0.6949668657034636, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4489, 'grad_norm': 1.078125, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 71.08174995798618, "step_seconds": 0.8061599177308381, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3719, 'grad_norm': 1.0703125, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 78.57094559399411, "step_seconds": 0.7970853908918798, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2864, 'grad_norm': 1.203125, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 86.45680488925427, "step_seconds": 0.8834427259862423, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2989, 'grad_norm': 1.0, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{"step": 120, "elapsed_seconds": 94.55484363622963, "step_seconds": 0.6981261502951384, "target_tokens": 4951, "warmup": false}
+{'loss': 8.2517, 'grad_norm': 2.203125, 'learning_rate': 0.00017849999999999997, 'epoch': 0.031376650542554584}
+{"step": 130, "elapsed_seconds": 102.59200848825276, "step_seconds": 1.0767807653173804, "target_tokens": 5866, "warmup": false}
+{'loss': 8.2054, 'grad_norm': 2.953125, 'learning_rate': 0.0001935, 'epoch': 0.0339913714211008}
+{"step": 140, "elapsed_seconds": 111.00381314428523, "step_seconds": 1.069672305136919, "target_tokens": 6778, "warmup": false}
+{'loss': 8.1512, 'grad_norm': 3.0, 'learning_rate': 0.00020849999999999997, 'epoch': 0.036606092299647015}
+{"step": 150, "elapsed_seconds": 118.63964354526252, "step_seconds": 0.6608802392147481, "target_tokens": 5372, "warmup": false}
+{'loss': 8.0479, 'grad_norm': 1.203125, 'learning_rate': 0.00022349999999999998, 'epoch': 0.03922081317819323}
+{"step": 160, "elapsed_seconds": 126.96658727899194, "step_seconds": 0.7576020020060241, "target_tokens": 5393, "warmup": false}
+{'loss': 8.0163, 'grad_norm': 1.3125, 'learning_rate': 0.0002385, 'epoch': 0.04183553405673944}
+{"step": 170, "elapsed_seconds": 134.63008960196748, "step_seconds": 0.785252533853054, "target_tokens": 6067, "warmup": false}
+{'loss': 7.9445, 'grad_norm': 1.65625, 'learning_rate': 0.0002535, 'epoch': 0.044450254935285656}
+{"step": 180, "elapsed_seconds": 142.15745214326307, "step_seconds": 0.6293491991236806, "target_tokens": 5338, "warmup": false}
+{'loss': 7.9146, 'grad_norm': 1.28125, 'learning_rate': 0.00026849999999999997, 'epoch': 0.04706497581383187}
+{"step": 190, "elapsed_seconds": 150.099818975199, "step_seconds": 0.7082228329963982, "target_tokens": 5735, "warmup": false}
+{'loss': 7.8483, 'grad_norm': 1.0546875, 'learning_rate': 0.00028349999999999995, 'epoch': 0.04967969669237809}
+{"step": 200, "elapsed_seconds": 158.08112226007506, "step_seconds": 0.7267945911735296, "target_tokens": 5414, "warmup": false}
+{'loss': 7.7617, 'grad_norm': 1.484375, 'learning_rate': 0.0002985, 'epoch': 0.052294417570924304}
+{"step": 210, "elapsed_seconds": 166.1216682419181, "step_seconds": 0.7795805828645825, "target_tokens": 6532, "warmup": false}
+{'loss': 7.7047, 'grad_norm': 1.25, 'learning_rate': 0.0003, 'epoch': 0.05490913844947052}
+{"step": 220, "elapsed_seconds": 174.17161380220205, "step_seconds": 0.7706594951450825, "target_tokens": 5049, "warmup": false}
+{'loss': 7.6431, 'grad_norm': 1.1875, 'learning_rate': 0.0003, 'epoch': 0.057523859328016735}
+{"step": 230, "elapsed_seconds": 182.5454060821794, "step_seconds": 0.8835694720037282, "target_tokens": 6016, "warmup": false}
+{'loss': 7.5886, 'grad_norm': 1.0390625, 'learning_rate': 0.0003, 'epoch': 0.06013858020656295}
+{"step": 240, "elapsed_seconds": 191.01131728291512, "step_seconds": 0.7482411698438227, "target_tokens": 5556, "warmup": false}
+{'loss': 7.4791, 'grad_norm': 1.1328125, 'learning_rate': 0.0003, 'epoch': 0.06275330108510917}
+{"step": 250, "elapsed_seconds": 199.83584144711494, "step_seconds": 0.6833376828581095, "target_tokens": 5042, "warmup": false}
+{'loss': 7.3946, 'grad_norm': 1.0078125, 'learning_rate': 0.0003, 'epoch': 0.06536802196365538}
+{"step": 260, "elapsed_seconds": 208.0211230739951, "step_seconds": 0.6832452709786594, "target_tokens": 5279, "warmup": false}
+{'loss': 7.3105, 'grad_norm': 1.15625, 'learning_rate': 0.0003, 'epoch': 0.0679827428422016}
+{"step": 270, "elapsed_seconds": 216.23155195219442, "step_seconds": 0.7890690732747316, "target_tokens": 5615, "warmup": false}
+{'loss': 7.2552, 'grad_norm': 1.171875, 'learning_rate': 0.0003, 'epoch': 0.07059746372074781}
+{"step": 280, "elapsed_seconds": 224.50291466806084, "step_seconds": 0.9311145460233092, "target_tokens": 6319, "warmup": false}
+{'loss': 7.195, 'grad_norm': 0.8984375, 'learning_rate': 0.0003, 'epoch': 0.07321218459929403}
+{"step": 290, "elapsed_seconds": 232.5758937052451, "step_seconds": 0.8384582572616637, "target_tokens": 5403, "warmup": false}
+{'loss': 7.091, 'grad_norm': 1.15625, 'learning_rate': 0.0003, 'epoch': 0.07582690547784024}
+{"step": 300, "elapsed_seconds": 239.98952736705542, "step_seconds": 0.7161029288545251, "target_tokens": 5047, "warmup": false}
+{'loss': 7.1294, 'grad_norm': 1.09375, 'learning_rate': 0.0003, 'epoch': 0.07844162635638646}
+{"step": 310, "elapsed_seconds": 247.79301982885227, "step_seconds": 1.0334447380155325, "target_tokens": 6715, "warmup": false}
+{'loss': 7.0305, 'grad_norm': 0.9765625, 'learning_rate': 0.0003, 'epoch': 0.08105634723493267}
+{"step": 320, "elapsed_seconds": 256.3662451058626, "step_seconds": 0.9331794329918921, "target_tokens": 5874, "warmup": false}
+{'loss': 6.9453, 'grad_norm': 1.09375, 'learning_rate': 0.0003, 'epoch': 0.08367106811347888}
+{"step": 330, "elapsed_seconds": 264.3463370692916, "step_seconds": 0.6397791230119765, "target_tokens": 5198, "warmup": false}
+{'loss': 6.9578, 'grad_norm': 1.1484375, 'learning_rate': 0.0003, 'epoch': 0.0862857889920251}
+{"step": 340, "elapsed_seconds": 272.2327472749166, "step_seconds": 0.730033481027931, "target_tokens": 5476, "warmup": false}
+{'loss': 6.9333, 'grad_norm': 1.0, 'learning_rate': 0.0003, 'epoch': 0.08890050987057131}
+{"step": 350, "elapsed_seconds": 279.8361084209755, "step_seconds": 1.0958353038877249, "target_tokens": 6330, "warmup": false}
+{'loss': 6.8611, 'grad_norm': 0.8671875, 'learning_rate': 0.0003, 'epoch': 0.09151523074911753}
+{"step": 360, "elapsed_seconds": 288.11104893125594, "step_seconds": 0.6078274711035192, "target_tokens": 5213, "warmup": false}
+{'loss': 6.8393, 'grad_norm': 1.0234375, 'learning_rate': 0.0003, 'epoch': 0.09412995162766374}
+{"step": 370, "elapsed_seconds": 296.197083379142, "step_seconds": 0.8303612740710378, "target_tokens": 6279, "warmup": false}
+{'loss': 6.7749, 'grad_norm': 1.0, 'learning_rate': 0.0003, 'epoch': 0.09674467250620997}
+{'train_runtime': 300.8233, 'train_loss': 8.013213563472666, 'epoch': 0.09831350503333769}
+{
+  "train_seconds": 300.8224919112399,
+  "optimizer_steps": 376,
+  "target_tokens": 2141091,
+  "tokens_per_second_including_warmup": 7117.456498670804,
+  "warmup_steps": 10,
+  "measured_steps": 366,
+  "measured_seconds": 291.24927604198456,
+  "tokens_per_second": 7154.033233372367,
+  "seconds_per_optimizer_step": 0.7957630492950398,
+  "peak_allocated_gib": 24.198651790618896,
+  "peak_reserved_gib": 25.470703125,
+  "validation_loss": 6.5442271529840434,
+  "validation_target_tokens": 50694,
+  "name": "baseline_16x4",
+  "attention": "sdpa",
+  "mechanism": "batch",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.39379699248120303
+}
+
+=== flash_attn2_16x4  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config flash_attn2_16x4 --seconds 90 --output-dir /root/hw2/results/flash_attn2_16x4
+{"event": "start", "name": "flash_attn2_16x4", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"step": 10, "elapsed_seconds": 9.254642304964364, "step_seconds": 0.7522846809588373, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 16.881485828664154, "step_seconds": 0.8762954729609191, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1716, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 24.0433551678434, "step_seconds": 0.7169102090410888, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9335, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 31.050730616785586, "step_seconds": 0.6406395300291479, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0785, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 37.805161469615996, "step_seconds": 0.6166212679818273, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0807, 'grad_norm': 1.6640625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 45.92374598886818, "step_seconds": 0.9339098432101309, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5925, 'grad_norm': 1.0546875, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 53.23822386562824, "step_seconds": 0.796114387921989, "target_tokens": 6375, "warmup": false}
+{'loss': 8.467, 'grad_norm': 1.34375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 60.63586275978014, "step_seconds": 0.6697966898791492, "target_tokens": 5204, "warmup": false}
+{'loss': 8.449, 'grad_norm': 1.0859375, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 68.29741880856454, "step_seconds": 0.7748234546743333, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3722, 'grad_norm': 1.09375, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 75.50214619282633, "step_seconds": 0.7631961782462895, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2869, 'grad_norm': 1.234375, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 83.06413565389812, "step_seconds": 0.8344228179194033, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2993, 'grad_norm': 1.0, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{'train_runtime': 90.1265, 'train_loss': 9.275837233086595, 'epoch': 0.031115178454699962}
+{
+  "train_seconds": 90.12572301272303,
+  "optimizer_steps": 119,
+  "target_tokens": 677834,
+  "tokens_per_second_including_warmup": 7520.982660014947,
+  "warmup_steps": 10,
+  "measured_steps": 109,
+  "measured_seconds": 80.87108070775867,
+  "tokens_per_second": 7670.850872411854,
+  "seconds_per_optimizer_step": 0.7419365202546666,
+  "peak_allocated_gib": 23.27859115600586,
+  "peak_reserved_gib": 24.37109375,
+  "validation_loss": 8.11832741906188,
+  "validation_target_tokens": 50694,
+  "name": "flash_attn2_16x4",
+  "attention": "flash_attention_2",
+  "mechanism": "flash_attention_2",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.39379699248120303
+}
+
+=== torch_compile_16x4  (120s) ===
+/usr/bin/python3 /root/hw2/train.py --config torch_compile_16x4 --seconds 120 --output-dir /root/hw2/results/torch_compile_16x4
+{"event": "start", "name": "torch_compile_16x4", "attention": "sdpa", "requested_seconds": 120.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{'train_runtime': 142.4801, 'train_loss': 11.219076156616211, 'epoch': 0.00026147208785462153}
+{
+  "train_seconds": 142.47902554273605,
+  "optimizer_steps": 1,
+  "target_tokens": 6439,
+  "tokens_per_second_including_warmup": 45.19261677620504,
+  "warmup_steps": 10,
+  "measured_steps": 0,
+  "measured_seconds": 0,
+  "tokens_per_second": null,
+  "seconds_per_optimizer_step": null,
+  "peak_allocated_gib": 15.617805004119873,
+  "peak_reserved_gib": 15.974609375,
+  "validation_loss": 11.234640002641028,
+  "validation_target_tokens": 50694,
+  "name": "torch_compile_16x4",
+  "attention": "sdpa",
+  "mechanism": "torch_compile",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.39379699248120303
+}
+
+=== offload_fa2_16x4  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config offload_fa2_16x4 --seconds 90 --output-dir /root/hw2/results/offload_fa2_16x4
+{"event": "start", "name": "offload_fa2_16x4", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"step": 10, "elapsed_seconds": 73.31416636426002, "step_seconds": 5.122034867294133, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{'train_runtime': 94.8725, 'train_loss': 11.22137941632952, 'epoch': 0.0036606092299647014}
+{
+  "train_seconds": 94.8712094342336,
+  "optimizer_steps": 14,
+  "target_tokens": 79495,
+  "tokens_per_second_including_warmup": 837.9254409643353,
+  "warmup_steps": 10,
+  "measured_steps": 4,
+  "measured_seconds": 21.557043069973588,
+  "tokens_per_second": 1021.058404371735,
+  "seconds_per_optimizer_step": 5.389260767493397,
+  "peak_allocated_gib": 11.807903289794922,
+  "peak_reserved_gib": 12.916015625,
+  "validation_loss": 11.186048056005411,
+  "validation_target_tokens": 50694,
+  "name": "offload_fa2_16x4",
+  "attention": "flash_attention_2",
+  "mechanism": "activation_offloading",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.39379699248120303
+}
+
+queue finished, failures=0. summaries in /root/hw2/results

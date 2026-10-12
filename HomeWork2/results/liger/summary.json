@@ -1,0 +1,20 @@
+{
+  "train_seconds": 90.49414758803323,
+  "optimizer_steps": 102,
+  "target_tokens": 579766,
+  "tokens_per_second_including_warmup": 6406.668447105933,
+  "warmup_steps": 10,
+  "measured_steps": 92,
+  "measured_seconds": 76.47498972900212,
+  "tokens_per_second": 6829.4484491042895,
+  "seconds_per_optimizer_step": 0.8312498883587187,
+  "peak_allocated_gib": 26.81969118118286,
+  "peak_reserved_gib": 27.224609375,
+  "validation_loss": 8.17474365301159,
+  "validation_target_tokens": 50694,
+  "name": "liger",
+  "attention": "sdpa",
+  "mechanism": "liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.22625732421875
+}

@@ -1,0 +1,20 @@
+{
+  "train_seconds": 300.5504218330607,
+  "optimizer_steps": 409,
+  "target_tokens": 6537661,
+  "tokens_per_second_including_warmup": 21752.293542383755,
+  "warmup_steps": 10,
+  "measured_steps": 399,
+  "measured_seconds": 291.9149118079804,
+  "tokens_per_second": 21847.188142944506,
+  "seconds_per_optimizer_step": 0.7316163203207529,
+  "peak_allocated_gib": 16.913743019104004,
+  "peak_reserved_gib": 17.228515625,
+  "validation_loss": 5.489175746618383,
+  "validation_target_tokens": 50694,
+  "name": "pack_fa2_liger",
+  "attention": "flash_attention_2",
+  "mechanism": "packing+flash_attention_2+liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9857655650451789
+}

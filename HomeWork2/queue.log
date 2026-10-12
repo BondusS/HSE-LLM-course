@@ -1,0 +1,1249 @@
+GPU: NVIDIA A100-PCIE-40GB  memory=39.5 GiB
+flash_attn: ok
+liger_kernel: ok
+
+=== baseline  (300s) ===
+/usr/bin/python3 /root/hw2/train.py --config baseline --seconds 300 --output-dir /root/hw2/results/baseline
+{"event": "start", "name": "baseline", "attention": "sdpa", "requested_seconds": 300.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 10.807651663199067, "step_seconds": 0.9232125887647271, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{
+  "name": "baseline",
+  "status": "failed",
+  "error_type": "OutOfMemoryError",
+  "error": "CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 1.86 GiB is free. Including non-PyTorch memory, this process has 37.63 GiB memory in use. Of the allocated memory 36.62 GiB is allocated by PyTorch, and 516.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4009, in training_step\n    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 162, in compute_loss\n    return Trainer.compute_loss(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4099, in compute_loss\n    outputs = model(**inputs)\n              ^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py\", line 814, in forward\n    return model_forward(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py\", line 802, in __call__\n    return convert_to_fp32(self.model_forward(*args, **kwargs))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/amp/autocast_mode.py\", line 44, in decorate_autocast\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 940, in wrapper\n    output = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 498, in forward\n    loss = self.loss_function(logits=logits, labels=labels, vocab_size=self.config.vocab_size, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/loss/loss_utils.py\", line 67, in ForCausalLMLoss\n    loss = fixed_cross_entropy(logits, shift_labels, num_items_in_batch, ignore_index, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/loss/loss_utils.py\", line 36, in fixed_cross_entropy\n    loss = nn.functional.cross_entropy(source, target, ignore_index=ignore_index, reduction=reduction)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py\", line 3494, in cross_entropy\n    return torch._C._nn.cross_entropy_loss(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 1.86 GiB is free. Including non-PyTorch memory, this process has 37.63 GiB memory in use. Of the allocated memory 36.62 GiB is allocated by PyTorch, and 516.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4009, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 162, in compute_loss
+    return Trainer.compute_loss(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4099, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py", line 814, in forward
+    return model_forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py", line 802, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 940, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 498, in forward
+    loss = self.loss_function(logits=logits, labels=labels, vocab_size=self.config.vocab_size, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/loss/loss_utils.py", line 67, in ForCausalLMLoss
+    loss = fixed_cross_entropy(logits, shift_labels, num_items_in_batch, ignore_index, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/loss/loss_utils.py", line 36, in fixed_cross_entropy
+    loss = nn.functional.cross_entropy(source, target, ignore_index=ignore_index, reduction=reduction)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/functional.py", line 3494, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 1.86 GiB is free. Including non-PyTorch memory, this process has 37.63 GiB memory in use. Of the allocated memory 36.62 GiB is allocated by PyTorch, and 516.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+FAILED baseline (exit 1); continuing
+
+=== batch_8x8  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config batch_8x8 --seconds 90 --output-dir /root/hw2/results/batch_8x8
+{"event": "start", "name": "batch_8x8", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 8.638702372089028, "step_seconds": 0.7170098293572664, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 15.934614205732942, "step_seconds": 0.8136354596354067, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1715, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 22.988349969033152, "step_seconds": 0.6924284491688013, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9338, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 29.946982917841524, "step_seconds": 0.66299800388515, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0795, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 36.7892636237666, "step_seconds": 0.6450390280224383, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0819, 'grad_norm': 1.65625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 44.587191303726286, "step_seconds": 0.8696877458132803, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5939, 'grad_norm': 1.0625, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 51.80596012203023, "step_seconds": 0.812112111132592, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4661, 'grad_norm': 1.3359375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 59.409301524050534, "step_seconds": 0.6958778724074364, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4476, 'grad_norm': 1.171875, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 66.79804004076868, "step_seconds": 0.7392570800147951, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3703, 'grad_norm': 1.0546875, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 73.86303688166663, "step_seconds": 0.7103281086310744, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2832, 'grad_norm': 1.1640625, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 81.21450265171006, "step_seconds": 0.790471157990396, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2958, 'grad_norm': 1.0546875, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{"step": 120, "elapsed_seconds": 88.75029426300898, "step_seconds": 0.671765998005867, "target_tokens": 4951, "warmup": false}
+{'loss': 8.2424, 'grad_norm': 1.40625, 'learning_rate': 0.00017849999999999997, 'epoch': 0.031376650542554584}
+{'train_runtime': 90.2366, 'train_loss': 9.250028125575332, 'epoch': 0.03189959471826383}
+{
+  "train_seconds": 90.23572512669489,
+  "optimizer_steps": 122,
+  "target_tokens": 694711,
+  "tokens_per_second_including_warmup": 7698.846538049043,
+  "warmup_steps": 10,
+  "measured_steps": 112,
+  "measured_seconds": 81.59702275460586,
+  "tokens_per_second": 7809.439345800528,
+  "seconds_per_optimizer_step": 0.7285448460232666,
+  "peak_allocated_gib": 15.687140941619873,
+  "peak_reserved_gib": 16.369140625,
+  "validation_loss": 8.084928444039775,
+  "validation_target_tokens": 50694,
+  "name": "batch_8x8",
+  "attention": "sdpa",
+  "mechanism": "batch",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.43609022556390975
+}
+
+=== batch_64x1  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config batch_64x1 --seconds 90 --output-dir /root/hw2/results/batch_64x1
+{"event": "start", "name": "batch_64x1", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "name": "batch_64x1",
+  "status": "failed",
+  "error_type": "OutOfMemoryError",
+  "error": "CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 308.56 MiB is free. Including non-PyTorch memory, this process has 39.18 GiB memory in use. Of the allocated memory 38.58 GiB is allocated by PyTorch, and 110.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4009, in training_step\n    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 162, in compute_loss\n    return Trainer.compute_loss(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4099, in compute_loss\n    outputs = model(**inputs)\n              ^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py\", line 814, in forward\n    return model_forward(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py\", line 802, in __call__\n    return convert_to_fp32(self.model_forward(*args, **kwargs))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/amp/autocast_mode.py\", line 44, in decorate_autocast\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 940, in wrapper\n    output = func(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 480, in forward\n    outputs: BaseModelOutputWithPast = self.model(\n                                       ^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py\", line 1064, in wrapper\n    outputs = func(self, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 410, in forward\n    hidden_states = decoder_layer(\n                    ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py\", line 94, in __call__\n    return super().__call__(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py\", line 172, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 275, in forward\n    hidden_states = self.mlp(hidden_states)\n                    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py\", line 82, in forward\n    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))\n                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 308.56 MiB is free. Including non-PyTorch memory, this process has 39.18 GiB memory in use. Of the allocated memory 38.58 GiB is allocated by PyTorch, and 110.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4009, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 162, in compute_loss
+    return Trainer.compute_loss(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4099, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py", line 814, in forward
+    return model_forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/utils/operations.py", line 802, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 940, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 480, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1064, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 410, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 275, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 512.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 308.56 MiB is free. Including non-PyTorch memory, this process has 39.18 GiB memory in use. Of the allocated memory 38.58 GiB is allocated by PyTorch, and 110.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+FAILED batch_64x1 (exit 1); continuing
+
+=== grad_ckpt  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config grad_ckpt --seconds 90 --output-dir /root/hw2/results/grad_ckpt
+{"event": "start", "name": "grad_ckpt", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 12.975292684976012, "step_seconds": 1.1204809281043708, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 24.293814541772008, "step_seconds": 1.434879549778998, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1716, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 34.724264909978956, "step_seconds": 1.028796100988984, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9336, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 44.96926235081628, "step_seconds": 0.9365080688148737, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0784, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 54.36348028713837, "step_seconds": 0.7837542942725122, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0802, 'grad_norm': 1.6640625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 66.01963133597746, "step_seconds": 1.3185540540143847, "target_tokens": 6316, "warmup": false}
+{'loss': 8.592, 'grad_norm': 1.0546875, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 76.03465222008526, "step_seconds": 1.0313580050133169, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4674, 'grad_norm': 1.34375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 85.958494564984, "step_seconds": 0.8788212570361793, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4493, 'grad_norm': 1.0546875, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{'train_runtime': 90.0948, 'train_loss': 9.68587471189953, 'epoch': 0.021963655379788206}
+{
+  "train_seconds": 90.09393253410235,
+  "optimizer_steps": 84,
+  "target_tokens": 477572,
+  "tokens_per_second_including_warmup": 5300.823113912022,
+  "warmup_steps": 10,
+  "measured_steps": 74,
+  "measured_seconds": 77.11863984912634,
+  "tokens_per_second": 5447.295243041804,
+  "seconds_per_optimizer_step": 1.0421437817449506,
+  "peak_allocated_gib": 17.38603925704956,
+  "peak_reserved_gib": 19.7734375,
+  "validation_loss": 8.283750505763813,
+  "validation_target_tokens": 50694,
+  "name": "grad_ckpt",
+  "attention": "sdpa",
+  "mechanism": "activation_checkpointing",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.22625732421875
+}
+
+=== packing  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config packing --seconds 90 --output-dir /root/hw2/results/packing
+{"event": "start", "name": "packing", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+Packing train dataset:   0%|          | 0/244768 [00:00<?, ? examples/s]Packing train dataset:   2%|▏         | 6000/244768 [00:00<00:04, 56164.44 examples/s]Packing train dataset:   5%|▌         | 13000/244768 [00:00<00:03, 58870.69 examples/s]Packing train dataset:   9%|▊         | 21000/244768 [00:00<00:03, 59947.55 examples/s]Packing train dataset:  12%|█▏        | 29000/244768 [00:00<00:03, 60891.38 examples/s]Packing train dataset:  15%|█▌        | 37000/244768 [00:00<00:03, 61417.18 examples/s]Packing train dataset:  18%|█▊        | 45000/244768 [00:00<00:03, 62176.51 examples/s]Packing train dataset:  22%|██▏       | 53000/244768 [00:00<00:03, 62610.25 examples/s]Packing train dataset:  25%|██▍       | 61000/244768 [00:00<00:02, 63048.71 examples/s]Packing train dataset:  28%|██▊       | 69000/244768 [00:01<00:02, 63189.53 examples/s]Packing train dataset:  31%|███▏      | 77000/244768 [00:01<00:02, 62815.89 examples/s]Packing train dataset:  35%|███▍      | 85000/244768 [00:01<00:02, 62679.32 examples/s]Packing train dataset:  38%|███▊      | 93000/244768 [00:01<00:02, 62776.67 examples/s]Packing train dataset:  41%|████▏     | 101000/244768 [00:01<00:02, 62841.64 examples/s]Packing train dataset:  45%|████▍     | 109000/244768 [00:01<00:02, 62805.47 examples/s]Packing train dataset:  48%|████▊     | 117000/244768 [00:01<00:02, 62956.30 examples/s]Packing train dataset:  51%|█████     | 125000/244768 [00:02<00:01, 63249.05 examples/s]Packing train dataset:  54%|█████▍    | 132000/244768 [00:02<00:01, 62633.26 examples/s]Packing train dataset:  57%|█████▋    | 140000/244768 [00:02<00:01, 62777.62 examples/s]Packing train dataset:  60%|██████    | 148000/244768 [00:02<00:01, 62660.79 examples/s]Packing train dataset:  64%|██████▎   | 156000/244768 [00:02<00:01, 62538.70 examples/s]Packing train dataset:  67%|██████▋   | 164000/244768 [00:02<00:01, 62411.23 examples/s]Packing train dataset:  70%|███████   | 172000/244768 [00:02<00:01, 62387.03 examples/s]Packing train dataset:  74%|███████▎  | 180000/244768 [00:02<00:01, 62267.23 examples/s]Packing train dataset:  77%|███████▋  | 188000/244768 [00:03<00:00, 62491.92 examples/s]Packing train dataset:  80%|████████  | 196000/244768 [00:03<00:00, 63059.43 examples/s]Packing train dataset:  83%|████████▎ | 204000/244768 [00:03<00:00, 63143.52 examples/s]Packing train dataset:  87%|████████▋ | 212000/244768 [00:03<00:00, 63252.43 examples/s]Packing train dataset:  90%|████████▉ | 220000/244768 [00:03<00:00, 62882.31 examples/s]Packing train dataset:  93%|█████████▎| 228000/244768 [00:03<00:00, 62815.35 examples/s]Packing train dataset:  96%|█████████▋| 236000/244768 [00:03<00:00, 62833.06 examples/s]Packing train dataset: 100%|█████████▉| 244000/244768 [00:03<00:00, 62894.31 examples/s]Packing train dataset: 100%|██████████| 244768/244768 [00:03<00:00, 62450.33 examples/s]
+{"step": 10, "elapsed_seconds": 8.869954787194729, "step_seconds": 0.816921872086823, "target_tokens": 16037, "warmup": true}
+{'loss': 11.2225, 'grad_norm': 3.46875, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.007259528130671506}
+{"step": 20, "elapsed_seconds": 17.04938180092722, "step_seconds": 0.8207070198841393, "target_tokens": 15988, "warmup": false}
+{'loss': 11.1219, 'grad_norm': 3.578125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.014519056261343012}
+{"step": 30, "elapsed_seconds": 25.28141612978652, "step_seconds": 0.8187453029677272, "target_tokens": 15928, "warmup": false}
+{'loss': 10.6155, 'grad_norm': 3.703125, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.021778584392014518}
+{"step": 40, "elapsed_seconds": 33.51767174620181, "step_seconds": 0.824890143238008, "target_tokens": 16059, "warmup": false}
+{'loss': 9.5844, 'grad_norm': 1.5234375, 'learning_rate': 5.85e-05, 'epoch': 0.029038112522686024}
+{"step": 50, "elapsed_seconds": 41.74263888504356, "step_seconds": 0.8244753782637417, "target_tokens": 16075, "warmup": false}
+{'loss': 8.7866, 'grad_norm': 0.80859375, 'learning_rate': 7.35e-05, 'epoch': 0.036297640653357534}
+{"step": 60, "elapsed_seconds": 49.994561043102294, "step_seconds": 0.8220703550614417, "target_tokens": 15989, "warmup": false}
+{'loss': 8.4172, 'grad_norm': 0.75, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.043557168784029036}
+{"step": 70, "elapsed_seconds": 58.24667928181589, "step_seconds": 0.8305726987309754, "target_tokens": 16032, "warmup": false}
+{'loss': 8.3532, 'grad_norm': 0.875, 'learning_rate': 0.00010349999999999998, 'epoch': 0.050816696914700546}
+{"step": 80, "elapsed_seconds": 66.51266424776986, "step_seconds": 0.823248712811619, "target_tokens": 15944, "warmup": false}
+{'loss': 8.3013, 'grad_norm': 0.8984375, 'learning_rate': 0.0001185, 'epoch': 0.05807622504537205}
+{"step": 90, "elapsed_seconds": 74.79184556705877, "step_seconds": 0.8194562960416079, "target_tokens": 15824, "warmup": false}
+{'loss': 8.2588, 'grad_norm': 0.98046875, 'learning_rate': 0.0001335, 'epoch': 0.06533575317604355}
+{"step": 100, "elapsed_seconds": 83.05693599022925, "step_seconds": 0.8330588522367179, "target_tokens": 16096, "warmup": false}
+{'loss': 8.1744, 'grad_norm': 1.0546875, 'learning_rate': 0.00014849999999999998, 'epoch': 0.07259528130671507}
+{'train_runtime': 90.462, 'train_loss': 9.190131511163274, 'epoch': 0.07912885662431941}
+{
+  "train_seconds": 90.46135107800364,
+  "optimizer_steps": 109,
+  "target_tokens": 1743107,
+  "tokens_per_second_including_warmup": 19269.079880278834,
+  "warmup_steps": 10,
+  "measured_steps": 99,
+  "measured_seconds": 81.59139629080892,
+  "tokens_per_second": 19401.138747006804,
+  "seconds_per_optimizer_step": 0.8241555180889789,
+  "peak_allocated_gib": 23.729408264160156,
+  "peak_reserved_gib": 25.080078125,
+  "validation_loss": 7.999820006040914,
+  "validation_target_tokens": 50694,
+  "name": "packing",
+  "attention": "flash_attention_2",
+  "mechanism": "packing",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9857655650451789
+}
+
+=== padding_free_sdpa  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config padding_free_sdpa --seconds 90 --output-dir /root/hw2/results/padding_free_sdpa
+{"event": "start", "name": "padding_free_sdpa", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING:trl.trainer.sft_trainer:Padding-free training is enabled, but the attention implementation is not set to a supported flash attention variant. Padding-free training flattens batches into a single sequence, and only the following implementations are known to reliably support this: flash_attention_2, flash_attention_3, kernels-community/flash-attn, kernels-community/flash-attn3, kernels-community/vllm-flash-attn3. Using other implementations may lead to unexpected behavior. To ensure compatibility, set `attn_implementation` in the model configuration to one of these supported options or verify that your attention mechanism can handle flattened sequences.
+{"step": 10, "elapsed_seconds": 4.9120260938070714, "step_seconds": 0.3893959750421345, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 8.786369483917952, "step_seconds": 0.40999117121100426, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1715, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 12.71380901383236, "step_seconds": 0.40520324604585767, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9336, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 16.54415236460045, "step_seconds": 0.3627035077661276, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0788, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 20.50563519867137, "step_seconds": 0.3947750930674374, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0809, 'grad_norm': 1.6640625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 25.020199724007398, "step_seconds": 0.4516773293726146, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5925, 'grad_norm': 1.0625, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 29.16633544676006, "step_seconds": 0.4736210401169956, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4668, 'grad_norm': 1.34375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 33.42046270566061, "step_seconds": 0.36890284763649106, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4483, 'grad_norm': 1.0859375, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 37.6794171705842, "step_seconds": 0.4216725588776171, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3714, 'grad_norm': 1.078125, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 41.69414995564148, "step_seconds": 0.4028030429035425, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2857, 'grad_norm': 1.1875, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 45.75288937287405, "step_seconds": 0.4382069818675518, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2992, 'grad_norm': 1.015625, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{"step": 120, "elapsed_seconds": 49.954041295684874, "step_seconds": 0.34340707678347826, "target_tokens": 4951, "warmup": false}
+{'loss': 8.2492, 'grad_norm': 2.109375, 'learning_rate': 0.00017849999999999997, 'epoch': 0.031376650542554584}
+{"step": 130, "elapsed_seconds": 53.97933325264603, "step_seconds": 0.42860499070957303, "target_tokens": 5866, "warmup": false}
+{'loss': 8.1957, 'grad_norm': 1.1640625, 'learning_rate': 0.0001935, 'epoch': 0.0339913714211008}
+{"step": 140, "elapsed_seconds": 58.08552767382935, "step_seconds": 0.5061154630966485, "target_tokens": 6778, "warmup": false}
+{'loss': 8.1463, 'grad_norm': 1.09375, 'learning_rate': 0.00020849999999999997, 'epoch': 0.036606092299647015}
+{"step": 150, "elapsed_seconds": 62.12127311388031, "step_seconds": 0.38116870913654566, "target_tokens": 5372, "warmup": false}
+{'loss': 8.0384, 'grad_norm': 2.609375, 'learning_rate': 0.00022349999999999998, 'epoch': 0.03922081317819323}
+{"step": 160, "elapsed_seconds": 66.28701267158613, "step_seconds": 0.38672776566818357, "target_tokens": 5393, "warmup": false}
+{'loss': 8.0054, 'grad_norm': 1.3671875, 'learning_rate': 0.0002385, 'epoch': 0.04183553405673944}
+{"step": 170, "elapsed_seconds": 70.38299514073879, "step_seconds": 0.43786394596099854, "target_tokens": 6067, "warmup": false}
+{'loss': 7.9271, 'grad_norm': 1.3125, 'learning_rate': 0.0002535, 'epoch': 0.044450254935285656}
+{"step": 180, "elapsed_seconds": 74.49848208064213, "step_seconds": 0.38099938072264194, "target_tokens": 5338, "warmup": false}
+{'loss': 7.9156, 'grad_norm': 1.578125, 'learning_rate': 0.00026849999999999997, 'epoch': 0.04706497581383187}
+{"step": 190, "elapsed_seconds": 78.48073371965438, "step_seconds": 0.4107405738905072, "target_tokens": 5735, "warmup": false}
+{'loss': 7.8399, 'grad_norm': 1.109375, 'learning_rate': 0.00028349999999999995, 'epoch': 0.04967969669237809}
+{"step": 200, "elapsed_seconds": 82.72067726869136, "step_seconds": 0.39525141986086965, "target_tokens": 5414, "warmup": false}
+{'loss': 7.7504, 'grad_norm': 1.1015625, 'learning_rate': 0.0002985, 'epoch': 0.052294417570924304}
+{"step": 210, "elapsed_seconds": 86.91330233495682, "step_seconds": 0.4697385863400996, "target_tokens": 6532, "warmup": false}
+{'loss': 7.7016, 'grad_norm': 1.21875, 'learning_rate': 0.0003, 'epoch': 0.05490913844947052}
+{'train_runtime': 90.168, 'train_loss': 8.662394812347692, 'epoch': 0.05700091515230749}
+{
+  "train_seconds": 90.16715711168945,
+  "optimizer_steps": 218,
+  "target_tokens": 1238492,
+  "tokens_per_second_including_warmup": 13735.511240150207,
+  "warmup_steps": 10,
+  "measured_steps": 208,
+  "measured_seconds": 85.25513101788238,
+  "tokens_per_second": 13852.632514895578,
+  "seconds_per_optimizer_step": 0.409880437585973,
+  "peak_allocated_gib": 15.612800598144531,
+  "peak_reserved_gib": 16.380859375,
+  "validation_loss": 7.440092576299282,
+  "validation_target_tokens": 50694,
+  "name": "padding_free_sdpa",
+  "attention": "sdpa",
+  "mechanism": "padding_free",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9914415619149505
+}
+
+=== padding_free_fa2  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config padding_free_fa2 --seconds 90 --output-dir /root/hw2/results/padding_free_fa2
+{"event": "start", "name": "padding_free_fa2", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"step": 10, "elapsed_seconds": 3.9351142616942525, "step_seconds": 0.3063437775708735, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 6.9982412667013705, "step_seconds": 0.31805152585729957, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1715, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 10.086824822705239, "step_seconds": 0.3151178788393736, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9337, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 13.10987625271082, "step_seconds": 0.28940702974796295, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0788, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 16.207877352833748, "step_seconds": 0.3084668437950313, "target_tokens": 5460, "warmup": false}
+{'loss': 9.081, 'grad_norm': 1.6640625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 19.642819015774876, "step_seconds": 0.34620443684980273, "target_tokens": 6316, "warmup": false}
+{'loss': 8.5927, 'grad_norm': 1.0546875, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 22.853541298769414, "step_seconds": 0.3572539808228612, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4669, 'grad_norm': 1.359375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 26.14907715190202, "step_seconds": 0.2954748012125492, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4485, 'grad_norm': 1.078125, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 29.44840618269518, "step_seconds": 0.3268935647793114, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3711, 'grad_norm': 1.0625, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 32.60719984676689, "step_seconds": 0.31842548167333007, "target_tokens": 5564, "warmup": false}
+{'loss': 8.285, 'grad_norm': 1.1640625, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 35.79726631566882, "step_seconds": 0.3383940146304667, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2991, 'grad_norm': 0.984375, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{"step": 120, "elapsed_seconds": 39.090004581958055, "step_seconds": 0.28467206424102187, "target_tokens": 4951, "warmup": false}
+{'loss': 8.2461, 'grad_norm': 1.375, 'learning_rate': 0.00017849999999999997, 'epoch': 0.031376650542554584}
+{"step": 130, "elapsed_seconds": 42.25230434676632, "step_seconds": 0.3327174596488476, "target_tokens": 5866, "warmup": false}
+{'loss': 8.1948, 'grad_norm': 1.3359375, 'learning_rate': 0.0001935, 'epoch': 0.0339913714211008}
+{"step": 140, "elapsed_seconds": 45.47867288580164, "step_seconds": 0.37899584602564573, "target_tokens": 6778, "warmup": false}
+{'loss': 8.1387, 'grad_norm': 1.03125, 'learning_rate': 0.00020849999999999997, 'epoch': 0.036606092299647015}
+{"step": 150, "elapsed_seconds": 48.67141320602968, "step_seconds": 0.30604390194639564, "target_tokens": 5372, "warmup": false}
+{'loss': 8.027, 'grad_norm': 1.4140625, 'learning_rate': 0.00022349999999999998, 'epoch': 0.03922081317819323}
+{"step": 160, "elapsed_seconds": 51.93509685294703, "step_seconds": 0.30898547917604446, "target_tokens": 5393, "warmup": false}
+{'loss': 7.9996, 'grad_norm': 1.296875, 'learning_rate': 0.0002385, 'epoch': 0.04183553405673944}
+{"step": 170, "elapsed_seconds": 55.15637665987015, "step_seconds": 0.34304228192195296, "target_tokens": 6067, "warmup": false}
+{'loss': 7.917, 'grad_norm': 1.3515625, 'learning_rate': 0.0002535, 'epoch': 0.044450254935285656}
+{"step": 180, "elapsed_seconds": 58.394646286033094, "step_seconds": 0.308315466158092, "target_tokens": 5338, "warmup": false}
+{'loss': 7.8931, 'grad_norm': 1.3984375, 'learning_rate': 0.00026849999999999997, 'epoch': 0.04706497581383187}
+{"step": 190, "elapsed_seconds": 61.56255644885823, "step_seconds": 0.3254599920473993, "target_tokens": 5735, "warmup": false}
+{'loss': 7.8263, 'grad_norm': 1.2421875, 'learning_rate': 0.00028349999999999995, 'epoch': 0.04967969669237809}
+{"step": 200, "elapsed_seconds": 64.87959807273, "step_seconds": 0.31338974880054593, "target_tokens": 5414, "warmup": false}
+{'loss': 7.7374, 'grad_norm': 1.6328125, 'learning_rate': 0.0002985, 'epoch': 0.052294417570924304}
+{"step": 210, "elapsed_seconds": 68.18130463082343, "step_seconds": 0.3618860598653555, "target_tokens": 6532, "warmup": false}
+{'loss': 7.683, 'grad_norm': 1.1015625, 'learning_rate': 0.0003, 'epoch': 0.05490913844947052}
+{"step": 220, "elapsed_seconds": 71.36925658769906, "step_seconds": 0.2936407430097461, "target_tokens": 5049, "warmup": false}
+{'loss': 7.6177, 'grad_norm': 1.234375, 'learning_rate': 0.0003, 'epoch': 0.057523859328016735}
+{"step": 230, "elapsed_seconds": 74.67259928677231, "step_seconds": 0.3418930056504905, "target_tokens": 6016, "warmup": false}
+{'loss': 7.5598, 'grad_norm': 0.984375, 'learning_rate': 0.0003, 'epoch': 0.06013858020656295}
+{"step": 240, "elapsed_seconds": 77.90964091895148, "step_seconds": 0.32050541928038, "target_tokens": 5556, "warmup": false}
+{'loss': 7.4554, 'grad_norm': 1.1171875, 'learning_rate': 0.0003, 'epoch': 0.06275330108510917}
+{"step": 250, "elapsed_seconds": 81.19524993980303, "step_seconds": 0.29412812693044543, "target_tokens": 5042, "warmup": false}
+{'loss': 7.3705, 'grad_norm': 0.98046875, 'learning_rate': 0.0003, 'epoch': 0.06536802196365538}
+{"step": 260, "elapsed_seconds": 84.42005097074434, "step_seconds": 0.30559855699539185, "target_tokens": 5279, "warmup": false}
+{'loss': 7.2836, 'grad_norm': 1.0859375, 'learning_rate': 0.0003, 'epoch': 0.0679827428422016}
+{"step": 270, "elapsed_seconds": 87.74008086277172, "step_seconds": 0.3254094826988876, "target_tokens": 5615, "warmup": false}
+{'loss': 7.2317, 'grad_norm': 1.1171875, 'learning_rate': 0.0003, 'epoch': 0.07059746372074781}
+{'train_runtime': 90.0238, 'train_loss': 8.381426759575248, 'epoch': 0.07242776833573016}
+{
+  "train_seconds": 90.02314985496923,
+  "optimizer_steps": 277,
+  "target_tokens": 1575018,
+  "tokens_per_second_including_warmup": 17495.699745425645,
+  "warmup_steps": 10,
+  "measured_steps": 267,
+  "measured_seconds": 86.08803559327498,
+  "tokens_per_second": 17627.699244638665,
+  "seconds_per_optimizer_step": 0.3224270996002808,
+  "peak_allocated_gib": 15.090423583984375,
+  "peak_reserved_gib": 15.75390625,
+  "validation_loss": 7.041541243538225,
+  "validation_target_tokens": 50694,
+  "name": "padding_free_fa2",
+  "attention": "flash_attention_2",
+  "mechanism": "padding_free",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9914415619149505
+}
+
+=== flash_attn2  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config flash_attn2 --seconds 90 --output-dir /root/hw2/results/flash_attn2
+{"event": "start", "name": "flash_attn2", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{"step": 10, "elapsed_seconds": 10.277962368912995, "step_seconds": 0.8740305178798735, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{
+  "name": "flash_attn2",
+  "status": "failed",
+  "error_type": "OutOfMemoryError",
+  "error": "CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 2.43 GiB is free. Including non-PyTorch memory, this process has 37.05 GiB memory in use. Of the allocated memory 36.10 GiB is allocated by PyTorch, and 464.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4060, in training_step\n    self.accelerator.backward(loss, **kwargs)\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py\", line 2454, in backward\n    loss.backward(**kwargs)\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_tensor.py\", line 648, in backward\n    torch.autograd.backward(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py\", line 353, in backward\n    _engine_run_backward(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py\", line 824, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 2.43 GiB is free. Including non-PyTorch memory, this process has 37.05 GiB memory in use. Of the allocated memory 36.10 GiB is allocated by PyTorch, and 464.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4060, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py", line 2454, in backward
+    loss.backward(**kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.07 GiB. GPU 0 has a total capacity of 39.49 GiB of which 2.43 GiB is free. Including non-PyTorch memory, this process has 37.05 GiB memory in use. Of the allocated memory 36.10 GiB is allocated by PyTorch, and 464.10 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+FAILED flash_attn2 (exit 1); continuing
+
+=== torch_compile  (120s) ===
+/usr/bin/python3 /root/hw2/train.py --config torch_compile --seconds 120 --output-dir /root/hw2/results/torch_compile
+{"event": "start", "name": "torch_compile", "attention": "sdpa", "requested_seconds": 120.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "name": "torch_compile",
+  "status": "failed",
+  "error_type": "BackendCompilerFailed",
+  "error": "backend='inductor' raised:\nImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4009, in training_step\n    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 162, in compute_loss\n    return Trainer.compute_loss(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4099, in compute_loss\n    outputs = model(**inputs)\n              ^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py\", line 671, in _fn\n    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py\", line 1569, in _call_user_compiler\n    raise BackendCompilerFailed(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py\", line 1544, in _call_user_compiler\n    compiled_fn = compiler_fn(gm, self.example_inputs())\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_dynamo.py\", line 150, in __call__\n    compiled_gm = compiler_fn(gm, example_inputs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/__init__.py\", line 2355, in __call__\n    return compile_fx(model_, inputs_, config_patches=self.config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 2169, in compile_fx\n    return aot_autograd(\n           ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/backends/common.py\", line 106, in __call__\n    cg = aot_module_simplified(gm, example_inputs, **self.kwargs)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 1165, in aot_module_simplified\n    compiled_fn = AOTAutogradCache.load(\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py\", line 842, in load\n    compiled_fn = dispatch_and_compile()\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 1150, in dispatch_and_compile\n    compiled_fn, _ = create_aot_dispatcher_function(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 574, in create_aot_dispatcher_function\n    return _create_aot_dispatcher_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 824, in _create_aot_dispatcher_function\n    compiled_fn, fw_metadata = compiler_fn(\n                               ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/jit_compile_runtime_wrappers.py\", line 1107, in aot_dispatch_autograd\n    compiled_fw_func = aot_config.fw_compiler(fw_module, adjusted_flat_args)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 483, in __call__\n    return self.compiler_fn(gm, example_inputs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 2016, in fw_compiler_base\n    return inner_compile(\n           ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 633, in compile_fx_inner\n    return wrap_compiler_debug(_compile_fx_inner, compiler_name=\"inductor\")(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_aot.py\", line 124, in debug_wrapper\n    inner_compiled_fn = compiler_fn(gm, example_inputs)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 719, in _compile_fx_inner\n    (key_info, cache_info) = FxGraphCache.prepare_key(\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 1254, in prepare_key\n    key, debug_lines = compiled_fx_graph_hash(\n                       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 857, in compiled_fx_graph_hash\n    details = FxGraphHashDetails(gm, example_inputs, fx_kwargs, inputs_to_check)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 829, in __init__\n    self.system_info = CacheBase.get_system()\n                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 164, in get_system\n    from triton.compiler.compiler import triton_key\ntorch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:\nImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4009, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 162, in compute_loss
+    return Trainer.compute_loss(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4099, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 671, in _fn
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py", line 1569, in _call_user_compiler
+    raise BackendCompilerFailed(
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py", line 1544, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, self.example_inputs())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_dynamo.py", line 150, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2355, in __call__
+    return compile_fx(model_, inputs_, config_patches=self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 2169, in compile_fx
+    return aot_autograd(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/backends/common.py", line 106, in __call__
+    cg = aot_module_simplified(gm, example_inputs, **self.kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1165, in aot_module_simplified
+    compiled_fn = AOTAutogradCache.load(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py", line 842, in load
+    compiled_fn = dispatch_and_compile()
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1150, in dispatch_and_compile
+    compiled_fn, _ = create_aot_dispatcher_function(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 574, in create_aot_dispatcher_function
+    return _create_aot_dispatcher_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 824, in _create_aot_dispatcher_function
+    compiled_fn, fw_metadata = compiler_fn(
+                               ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/jit_compile_runtime_wrappers.py", line 1107, in aot_dispatch_autograd
+    compiled_fw_func = aot_config.fw_compiler(fw_module, adjusted_flat_args)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 483, in __call__
+    return self.compiler_fn(gm, example_inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 2016, in fw_compiler_base
+    return inner_compile(
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 633, in compile_fx_inner
+    return wrap_compiler_debug(_compile_fx_inner, compiler_name="inductor")(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_aot.py", line 124, in debug_wrapper
+    inner_compiled_fn = compiler_fn(gm, example_inputs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 719, in _compile_fx_inner
+    (key_info, cache_info) = FxGraphCache.prepare_key(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 1254, in prepare_key
+    key, debug_lines = compiled_fx_graph_hash(
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 857, in compiled_fx_graph_hash
+    details = FxGraphHashDetails(gm, example_inputs, fx_kwargs, inputs_to_check)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 829, in __init__
+    self.system_info = CacheBase.get_system()
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 164, in get_system
+    from triton.compiler.compiler import triton_key
+torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+ImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+FAILED torch_compile (exit 1); continuing
+
+=== liger  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config liger --seconds 90 --output-dir /root/hw2/results/liger
+{"event": "start", "name": "liger", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 14.019157859031111, "step_seconds": 1.0328158712945879, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 23.4032159820199, "step_seconds": 1.111812158022076, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1713, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 32.58631526166573, "step_seconds": 0.8586460747756064, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9339, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 41.35274523263797, "step_seconds": 0.8182999417185783, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0835, 'grad_norm': 3.25, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 48.82337472168729, "step_seconds": 0.7064616186544299, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0877, 'grad_norm': 1.625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 57.43404629081488, "step_seconds": 0.9552579009905457, "target_tokens": 6316, "warmup": false}
+{'loss': 8.598, 'grad_norm': 1.09375, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 65.24765129899606, "step_seconds": 0.7490079971030354, "target_tokens": 6375, "warmup": false}
+{'loss': 8.464, 'grad_norm': 1.3203125, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 72.88726204773411, "step_seconds": 0.6364962719380856, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4437, 'grad_norm': 1.1796875, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 80.79114432493225, "step_seconds": 0.7269427981227636, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3667, 'grad_norm': 1.0625, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 88.7957646320574, "step_seconds": 0.9447352713905275, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2857, 'grad_norm': 1.6328125, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{'train_runtime': 90.495, 'train_loss': 9.44361873701507, 'epoch': 0.026670152961171395}
+{
+  "train_seconds": 90.49414758803323,
+  "optimizer_steps": 102,
+  "target_tokens": 579766,
+  "tokens_per_second_including_warmup": 6406.668447105933,
+  "warmup_steps": 10,
+  "measured_steps": 92,
+  "measured_seconds": 76.47498972900212,
+  "tokens_per_second": 6829.4484491042895,
+  "seconds_per_optimizer_step": 0.8312498883587187,
+  "peak_allocated_gib": 26.81969118118286,
+  "peak_reserved_gib": 27.224609375,
+  "validation_loss": 8.17474365301159,
+  "validation_target_tokens": 50694,
+  "name": "liger",
+  "attention": "sdpa",
+  "mechanism": "liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.22625732421875
+}
+
+=== activation_offload  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config activation_offload --seconds 90 --output-dir /root/hw2/results/activation_offload
+{"event": "start", "name": "activation_offload", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{
+  "name": "activation_offload",
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "attn_bias is not correctly aligned (strideH) .attn_bias.stride(1) = 35721, and should be a multiple of 4.",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4060, in training_step\n    self.accelerator.backward(loss, **kwargs)\n  File \"/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py\", line 2454, in backward\n    loss.backward(**kwargs)\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_tensor.py\", line 648, in backward\n    torch.autograd.backward(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py\", line 353, in backward\n    _engine_run_backward(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py\", line 824, in _engine_run_backward\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: attn_bias is not correctly aligned (strideH) .attn_bias.stride(1) = 35721, and should be a multiple of 4.\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4060, in training_step
+    self.accelerator.backward(loss, **kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/accelerate/accelerator.py", line 2454, in backward
+    loss.backward(**kwargs)
+  File "/usr/local/lib/python3.12/dist-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/usr/local/lib/python3.12/dist-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: attn_bias is not correctly aligned (strideH) .attn_bias.stride(1) = 35721, and should be a multiple of 4.
+FAILED activation_offload (exit 1); continuing
+
+=== fa2_liger  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config fa2_liger --seconds 90 --output-dir /root/hw2/results/fa2_liger
+{"event": "start", "name": "fa2_liger", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 9.342352713923901, "step_seconds": 0.751388642936945, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2275, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 16.799218866042793, "step_seconds": 0.9067902131937444, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1715, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 23.817572514992207, "step_seconds": 0.6925690788775682, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9338, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 30.762387636117637, "step_seconds": 0.6552078821696341, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0836, 'grad_norm': 3.25, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{"step": 50, "elapsed_seconds": 37.23608592292294, "step_seconds": 0.5634858408011496, "target_tokens": 5460, "warmup": false}
+{'loss': 9.0877, 'grad_norm': 1.625, 'learning_rate': 7.35e-05, 'epoch': 0.013073604392731076}
+{"step": 60, "elapsed_seconds": 44.85817445721477, "step_seconds": 0.8657261379994452, "target_tokens": 6316, "warmup": false}
+{'loss': 8.598, 'grad_norm': 1.09375, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.015688325271277292}
+{"step": 70, "elapsed_seconds": 51.73720629606396, "step_seconds": 0.7006450882181525, "target_tokens": 6375, "warmup": false}
+{'loss': 8.4641, 'grad_norm': 1.3125, 'learning_rate': 0.00010349999999999998, 'epoch': 0.018303046149823508}
+{"step": 80, "elapsed_seconds": 58.59302602894604, "step_seconds": 0.605021120980382, "target_tokens": 5204, "warmup": false}
+{'loss': 8.4436, 'grad_norm': 1.15625, 'learning_rate': 0.0001185, 'epoch': 0.02091776702836972}
+{"step": 90, "elapsed_seconds": 65.87735437322408, "step_seconds": 0.68194346036762, "target_tokens": 5889, "warmup": false}
+{'loss': 8.3674, 'grad_norm': 1.0703125, 'learning_rate': 0.0001335, 'epoch': 0.023532487906915936}
+{"step": 100, "elapsed_seconds": 72.73268891684711, "step_seconds": 0.777241890784353, "target_tokens": 5564, "warmup": false}
+{'loss': 8.2841, 'grad_norm': 1.578125, 'learning_rate': 0.00014849999999999998, 'epoch': 0.026147208785462152}
+{"step": 110, "elapsed_seconds": 79.92681973986328, "step_seconds": 0.9205859280191362, "target_tokens": 6100, "warmup": false}
+{'loss': 8.2948, 'grad_norm': 1.2421875, 'learning_rate': 0.0001635, 'epoch': 0.028761929664008368}
+{"step": 120, "elapsed_seconds": 87.49437767686322, "step_seconds": 0.6246369886212051, "target_tokens": 4951, "warmup": false}
+{'loss': 8.2411, 'grad_norm': 1.4765625, 'learning_rate': 0.00017849999999999997, 'epoch': 0.031376650542554584}
+{'train_runtime': 90.321, 'train_loss': 9.23392831125567, 'epoch': 0.03242253889397307}
+{
+  "train_seconds": 90.32003999687731,
+  "optimizer_steps": 124,
+  "target_tokens": 705518,
+  "tokens_per_second_including_warmup": 7811.3118641709225,
+  "warmup_steps": 10,
+  "measured_steps": 114,
+  "measured_seconds": 80.97768728295341,
+  "tokens_per_second": 8002.624201104067,
+  "seconds_per_optimizer_step": 0.7103305902013457,
+  "peak_allocated_gib": 24.882648468017578,
+  "peak_reserved_gib": 25.205078125,
+  "validation_loss": 8.051326022231095,
+  "validation_target_tokens": 50694,
+  "name": "fa2_liger",
+  "attention": "flash_attention_2",
+  "mechanism": "flash_attention_2+liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.22625732421875
+}
+
+=== fa2_compile  (120s) ===
+/usr/bin/python3 /root/hw2/train.py --config fa2_compile --seconds 120 --output-dir /root/hw2/results/fa2_compile
+{"event": "start", "name": "fa2_compile", "attention": "flash_attention_2", "requested_seconds": 120.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+{
+  "name": "fa2_compile",
+  "status": "failed",
+  "error_type": "BackendCompilerFailed",
+  "error": "backend='inductor' raised:\nImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/hw2/train.py\", line 393, in main\n    trainer.train()\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2328, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 2672, in _inner_training_loop\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 182, in training_step\n    return super().training_step(model, inputs, num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py\", line 1178, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4009, in training_step\n    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/hw2/train.py\", line 162, in compute_loss\n    return Trainer.compute_loss(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/transformers/trainer.py\", line 4099, in compute_loss\n    outputs = model(**inputs)\n              ^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1751, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1762, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py\", line 671, in _fn\n    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py\", line 1569, in _call_user_compiler\n    raise BackendCompilerFailed(\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py\", line 1544, in _call_user_compiler\n    compiled_fn = compiler_fn(gm, self.example_inputs())\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_dynamo.py\", line 150, in __call__\n    compiled_gm = compiler_fn(gm, example_inputs)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/__init__.py\", line 2355, in __call__\n    return compile_fx(model_, inputs_, config_patches=self.config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 2169, in compile_fx\n    return aot_autograd(\n           ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/backends/common.py\", line 106, in __call__\n    cg = aot_module_simplified(gm, example_inputs, **self.kwargs)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 1165, in aot_module_simplified\n    compiled_fn = AOTAutogradCache.load(\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py\", line 842, in load\n    compiled_fn = dispatch_and_compile()\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 1150, in dispatch_and_compile\n    compiled_fn, _ = create_aot_dispatcher_function(\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 574, in create_aot_dispatcher_function\n    return _create_aot_dispatcher_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 824, in _create_aot_dispatcher_function\n    compiled_fn, fw_metadata = compiler_fn(\n                               ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/jit_compile_runtime_wrappers.py\", line 1107, in aot_dispatch_autograd\n    compiled_fw_func = aot_config.fw_compiler(fw_module, adjusted_flat_args)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py\", line 483, in __call__\n    return self.compiler_fn(gm, example_inputs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 2016, in fw_compiler_base\n    return inner_compile(\n           ^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 633, in compile_fx_inner\n    return wrap_compiler_debug(_compile_fx_inner, compiler_name=\"inductor\")(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_aot.py\", line 124, in debug_wrapper\n    inner_compiled_fn = compiler_fn(gm, example_inputs)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py\", line 719, in _compile_fx_inner\n    (key_info, cache_info) = FxGraphCache.prepare_key(\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 1254, in prepare_key\n    key, debug_lines = compiled_fx_graph_hash(\n                       ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 857, in compiled_fx_graph_hash\n    details = FxGraphHashDetails(gm, example_inputs, fx_kwargs, inputs_to_check)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 829, in __init__\n    self.system_info = CacheBase.get_system()\n                       ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py\", line 164, in get_system\n    from triton.compiler.compiler import triton_key\ntorch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:\nImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n\n"
+}
+Traceback (most recent call last):
+  File "/root/hw2/train.py", line 423, in <module>
+    main()
+  File "/root/hw2/train.py", line 393, in main
+    trainer.train()
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2328, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 2672, in _inner_training_loop
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 182, in training_step
+    return super().training_step(model, inputs, num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/trl/trainer/sft_trainer.py", line 1178, in training_step
+    return super().training_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4009, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/hw2/train.py", line 162, in compute_loss
+    return Trainer.compute_loss(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/trainer.py", line 4099, in compute_loss
+    outputs = model(**inputs)
+              ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py", line 671, in _fn
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py", line 1569, in _call_user_compiler
+    raise BackendCompilerFailed(
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/output_graph.py", line 1544, in _call_user_compiler
+    compiled_fn = compiler_fn(gm, self.example_inputs())
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_dynamo.py", line 150, in __call__
+    compiled_gm = compiler_fn(gm, example_inputs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/__init__.py", line 2355, in __call__
+    return compile_fx(model_, inputs_, config_patches=self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 2169, in compile_fx
+    return aot_autograd(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/backends/common.py", line 106, in __call__
+    cg = aot_module_simplified(gm, example_inputs, **self.kwargs)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1165, in aot_module_simplified
+    compiled_fn = AOTAutogradCache.load(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/autograd_cache.py", line 842, in load
+    compiled_fn = dispatch_and_compile()
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 1150, in dispatch_and_compile
+    compiled_fn, _ = create_aot_dispatcher_function(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 574, in create_aot_dispatcher_function
+    return _create_aot_dispatcher_function(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 824, in _create_aot_dispatcher_function
+    compiled_fn, fw_metadata = compiler_fn(
+                               ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/_aot_autograd/jit_compile_runtime_wrappers.py", line 1107, in aot_dispatch_autograd
+    compiled_fw_func = aot_config.fw_compiler(fw_module, adjusted_flat_args)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_functorch/aot_autograd.py", line 483, in __call__
+    return self.compiler_fn(gm, example_inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 2016, in fw_compiler_base
+    return inner_compile(
+           ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 633, in compile_fx_inner
+    return wrap_compiler_debug(_compile_fx_inner, compiler_name="inductor")(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_dynamo/repro/after_aot.py", line 124, in debug_wrapper
+    inner_compiled_fn = compiler_fn(gm, example_inputs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/compile_fx.py", line 719, in _compile_fx_inner
+    (key_info, cache_info) = FxGraphCache.prepare_key(
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 1254, in prepare_key
+    key, debug_lines = compiled_fx_graph_hash(
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 857, in compiled_fx_graph_hash
+    details = FxGraphHashDetails(gm, example_inputs, fx_kwargs, inputs_to_check)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 829, in __init__
+    self.system_info = CacheBase.get_system()
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/_inductor/codecache.py", line 164, in get_system
+    from triton.compiler.compiler import triton_key
+torch._dynamo.exc.BackendCompilerFailed: backend='inductor' raised:
+ImportError: cannot import name 'triton_key' from 'triton.compiler.compiler' (/usr/local/lib/python3.12/dist-packages/triton/compiler/compiler.py)
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+
+FAILED fa2_compile (exit 1); continuing
+
+=== pack_fa2_liger  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config pack_fa2_liger --seconds 90 --output-dir /root/hw2/results/pack_fa2_liger
+{"event": "start", "name": "pack_fa2_liger", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 9.426320523023605, "step_seconds": 0.7227969383820891, "target_tokens": 16037, "warmup": true}
+{'loss': 11.2225, 'grad_norm': 3.46875, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.007259528130671506}
+{"step": 20, "elapsed_seconds": 16.824778691865504, "step_seconds": 0.7194206458516419, "target_tokens": 15988, "warmup": false}
+{'loss': 11.1221, 'grad_norm': 3.59375, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.014519056261343012}
+{"step": 30, "elapsed_seconds": 24.272358344867826, "step_seconds": 0.718964281026274, "target_tokens": 15928, "warmup": false}
+{'loss': 10.6162, 'grad_norm': 3.6875, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.021778584392014518}
+{"step": 40, "elapsed_seconds": 31.522403704933822, "step_seconds": 0.7280183392576873, "target_tokens": 16059, "warmup": false}
+{'loss': 9.5875, 'grad_norm': 1.5390625, 'learning_rate': 5.85e-05, 'epoch': 0.029038112522686024}
+{"step": 50, "elapsed_seconds": 38.773274255916476, "step_seconds": 0.7267757831141353, "target_tokens": 16075, "warmup": false}
+{'loss': 8.7908, 'grad_norm': 0.82421875, 'learning_rate': 7.35e-05, 'epoch': 0.036297640653357534}
+{"step": 60, "elapsed_seconds": 46.049548130016774, "step_seconds": 0.7266883342526853, "target_tokens": 15989, "warmup": false}
+{'loss': 8.4189, 'grad_norm': 0.75, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.043557168784029036}
+{"step": 70, "elapsed_seconds": 53.32583784498274, "step_seconds": 0.7314507500268519, "target_tokens": 16032, "warmup": false}
+{'loss': 8.351, 'grad_norm': 0.89453125, 'learning_rate': 0.00010349999999999998, 'epoch': 0.050816696914700546}
+{"step": 80, "elapsed_seconds": 60.72670061001554, "step_seconds": 0.730066095944494, "target_tokens": 15944, "warmup": false}
+{'loss': 8.2986, 'grad_norm': 0.70703125, 'learning_rate': 0.0001185, 'epoch': 0.05807622504537205}
+{"step": 90, "elapsed_seconds": 68.03827999904752, "step_seconds": 0.7256169370375574, "target_tokens": 15824, "warmup": false}
+{'loss': 8.2537, 'grad_norm': 1.0234375, 'learning_rate': 0.0001335, 'epoch': 0.06533575317604355}
+{"step": 100, "elapsed_seconds": 75.33670163992792, "step_seconds": 0.7318369382992387, "target_tokens": 16096, "warmup": false}
+{'loss': 8.1696, 'grad_norm': 0.921875, 'learning_rate': 0.00014849999999999998, 'epoch': 0.07259528130671507}
+{"step": 110, "elapsed_seconds": 82.71992062684149, "step_seconds": 0.7324492488987744, "target_tokens": 16068, "warmup": false}
+{'loss': 8.1098, 'grad_norm': 0.83984375, 'learning_rate': 0.0001635, 'epoch': 0.07985480943738657}
+{"step": 120, "elapsed_seconds": 90.04960685875267, "step_seconds": 0.7371395258232951, "target_tokens": 16120, "warmup": false}
+{'loss': 8.0156, 'grad_norm': 0.71484375, 'learning_rate': 0.00017849999999999997, 'epoch': 0.08711433756805807}
+{'train_runtime': 90.0506, 'train_loss': 9.079688707987467, 'epoch': 0.08711433756805807}
+{
+  "train_seconds": 90.04960685875267,
+  "optimizer_steps": 120,
+  "target_tokens": 1919644,
+  "tokens_per_second_including_warmup": 21317.627771668765,
+  "warmup_steps": 10,
+  "measured_steps": 110,
+  "measured_seconds": 80.62328633572906,
+  "tokens_per_second": 21823.756881766523,
+  "seconds_per_optimizer_step": 0.732938966688446,
+  "peak_allocated_gib": 16.913743019104004,
+  "peak_reserved_gib": 17.228515625,
+  "validation_loss": 7.859590127124125,
+  "validation_target_tokens": 50694,
+  "name": "pack_fa2_liger",
+  "attention": "flash_attention_2",
+  "mechanism": "packing+flash_attention_2+liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9857655650451789
+}
+
+=== ckpt_offload  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config ckpt_offload --seconds 90 --output-dir /root/hw2/results/ckpt_offload
+{"event": "start", "name": "ckpt_offload", "attention": "sdpa", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+{"step": 10, "elapsed_seconds": 30.543062249664217, "step_seconds": 2.262831499800086, "target_tokens": 5417, "warmup": true}
+{'loss': 11.2276, 'grad_norm': 5.90625, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.002614720878546215}
+{"step": 20, "elapsed_seconds": 51.70225959690288, "step_seconds": 2.250838013831526, "target_tokens": 5687, "warmup": false}
+{'loss': 11.1716, 'grad_norm': 5.78125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.00522944175709243}
+{"step": 30, "elapsed_seconds": 69.93611617665738, "step_seconds": 2.0016662147827446, "target_tokens": 5617, "warmup": false}
+{'loss': 10.9336, 'grad_norm': 6.0, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.007844162635638646}
+{"step": 40, "elapsed_seconds": 88.10973135987297, "step_seconds": 1.8193890671245754, "target_tokens": 5080, "warmup": false}
+{'loss': 10.0784, 'grad_norm': 3.234375, 'learning_rate': 5.85e-05, 'epoch': 0.01045888351418486}
+{'train_runtime': 91.68, 'train_loss': 10.781119573683966, 'epoch': 0.010981827689894103}
+{
+  "train_seconds": 91.67908258084208,
+  "optimizer_steps": 42,
+  "target_tokens": 231330,
+  "tokens_per_second_including_warmup": 2523.258233916276,
+  "warmup_steps": 10,
+  "measured_steps": 32,
+  "measured_seconds": 61.13602033117786,
+  "tokens_per_second": 2843.5936630854403,
+  "seconds_per_optimizer_step": 1.9105006353493081,
+  "peak_allocated_gib": 16.44847822189331,
+  "peak_reserved_gib": 19.091796875,
+  "validation_loss": 9.194871711463822,
+  "validation_target_tokens": 50694,
+  "name": "ckpt_offload",
+  "attention": "sdpa",
+  "mechanism": "activation_checkpointing+offloading",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.22625732421875
+}
+
+=== pack_fa2_liger_bs32  (90s) ===
+/usr/bin/python3 /root/hw2/train.py --config pack_fa2_liger_bs32 --seconds 90 --output-dir /root/hw2/results/pack_fa2_liger_bs32
+{"event": "start", "name": "pack_fa2_liger_bs32", "attention": "flash_attention_2", "requested_seconds": 90.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 8.08733822684735, "step_seconds": 0.6648998050950468, "target_tokens": 16037, "warmup": true}
+{'loss': 11.2225, 'grad_norm': 3.46875, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.00725689404934688}
+{"step": 20, "elapsed_seconds": 14.896738168783486, "step_seconds": 0.6639960249885917, "target_tokens": 15988, "warmup": false}
+{'loss': 11.122, 'grad_norm': 3.59375, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.01451378809869376}
+{"step": 30, "elapsed_seconds": 21.55498676095158, "step_seconds": 0.6629078770056367, "target_tokens": 15928, "warmup": false}
+{'loss': 10.6156, 'grad_norm': 3.703125, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.02177068214804064}
+{"step": 40, "elapsed_seconds": 28.5429204730317, "step_seconds": 0.6705169924534857, "target_tokens": 16059, "warmup": false}
+{'loss': 9.5852, 'grad_norm': 1.53125, 'learning_rate': 5.85e-05, 'epoch': 0.02902757619738752}
+{"step": 50, "elapsed_seconds": 35.22148725576699, "step_seconds": 0.6713411118835211, "target_tokens": 16075, "warmup": false}
+{'loss': 8.7883, 'grad_norm': 0.81640625, 'learning_rate': 7.35e-05, 'epoch': 0.036284470246734396}
+{"step": 60, "elapsed_seconds": 41.913627004716545, "step_seconds": 0.6693954938091338, "target_tokens": 15989, "warmup": false}
+{'loss': 8.4182, 'grad_norm': 0.7421875, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.04354136429608128}
+{"step": 70, "elapsed_seconds": 48.721325086895376, "step_seconds": 0.6715017799288034, "target_tokens": 16032, "warmup": false}
+{'loss': 8.3522, 'grad_norm': 0.87109375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.05079825834542816}
+{"step": 80, "elapsed_seconds": 55.44816466467455, "step_seconds": 0.6712930826470256, "target_tokens": 15944, "warmup": false}
+{'loss': 8.2993, 'grad_norm': 0.80078125, 'learning_rate': 0.0001185, 'epoch': 0.05805515239477504}
+{"step": 90, "elapsed_seconds": 62.18257616693154, "step_seconds": 0.6684086350724101, "target_tokens": 15824, "warmup": false}
+{'loss': 8.256, 'grad_norm': 1.1875, 'learning_rate': 0.0001335, 'epoch': 0.06531204644412192}
+{"step": 100, "elapsed_seconds": 68.9169780598022, "step_seconds": 0.6773462640121579, "target_tokens": 16096, "warmup": false}
+{'loss': 8.1702, 'grad_norm': 1.21875, 'learning_rate': 0.00014849999999999998, 'epoch': 0.07256894049346879}
+{"step": 110, "elapsed_seconds": 75.83486435562372, "step_seconds": 0.6777285896241665, "target_tokens": 16068, "warmup": false}
+{'loss': 8.1521, 'grad_norm': 3.3125, 'learning_rate': 0.0001635, 'epoch': 0.07982583454281568}
+{"step": 120, "elapsed_seconds": 82.60388499684632, "step_seconds": 0.6790372249670327, "target_tokens": 16120, "warmup": false}
+{'loss': 8.0767, 'grad_norm': 1.1484375, 'learning_rate': 0.00017849999999999997, 'epoch': 0.08708272859216255}
+{"step": 130, "elapsed_seconds": 89.37713910080492, "step_seconds": 0.6788236470893025, "target_tokens": 16131, "warmup": false}
+{'loss': 7.9731, 'grad_norm': 1.140625, 'learning_rate': 0.0001935, 'epoch': 0.09433962264150944}
+{'train_runtime': 90.0553, 'train_loss': 8.993811119603746, 'epoch': 0.09506531204644413}
+{
+  "train_seconds": 90.05443194601685,
+  "optimizer_steps": 131,
+  "target_tokens": 2096078,
+  "tokens_per_second_including_warmup": 23275.678439196578,
+  "warmup_steps": 10,
+  "measured_steps": 121,
+  "measured_seconds": 81.9670937191695,
+  "tokens_per_second": 23618.46580327449,
+  "seconds_per_optimizer_step": 0.6774139976790867,
+  "peak_allocated_gib": 24.064871311187744,
+  "peak_reserved_gib": 24.27734375,
+  "validation_loss": 7.819493867878133,
+  "validation_target_tokens": 50694,
+  "name": "pack_fa2_liger_bs32",
+  "attention": "flash_attention_2",
+  "mechanism": "packing+flash_attention_2+liger+batch",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9861488993321791
+}
+
+=== pack_fa2_liger_bs32_300s  (300s) ===
+/usr/bin/python3 /root/hw2/train.py --config pack_fa2_liger_bs32 --seconds 300 --output-dir /root/hw2/results/pack_fa2_liger_bs32_300s
+{"event": "start", "name": "pack_fa2_liger_bs32", "attention": "flash_attention_2", "requested_seconds": 300.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 7.8575298436917365, "step_seconds": 0.668072918895632, "target_tokens": 16037, "warmup": true}
+{'loss': 11.2226, 'grad_norm': 3.46875, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.00725689404934688}
+{"step": 20, "elapsed_seconds": 14.544659384060651, "step_seconds": 0.6705368123948574, "target_tokens": 15988, "warmup": false}
+{'loss': 11.122, 'grad_norm': 3.578125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.01451378809869376}
+{"step": 30, "elapsed_seconds": 21.27105125086382, "step_seconds": 0.6729856040328741, "target_tokens": 15928, "warmup": false}
+{'loss': 10.6155, 'grad_norm': 3.703125, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.02177068214804064}
+{"step": 40, "elapsed_seconds": 28.00752919400111, "step_seconds": 0.6734438282437623, "target_tokens": 16059, "warmup": false}
+{'loss': 9.5851, 'grad_norm': 1.53125, 'learning_rate': 5.85e-05, 'epoch': 0.02902757619738752}
+{"step": 50, "elapsed_seconds": 34.730569157749414, "step_seconds": 0.6745187561027706, "target_tokens": 16075, "warmup": false}
+{'loss': 8.7882, 'grad_norm': 0.81640625, 'learning_rate': 7.35e-05, 'epoch': 0.036284470246734396}
+{"step": 60, "elapsed_seconds": 41.45843550795689, "step_seconds": 0.6712028440088034, "target_tokens": 15989, "warmup": false}
+{'loss': 8.4181, 'grad_norm': 0.7421875, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.04354136429608128}
+{"step": 70, "elapsed_seconds": 48.18885631905869, "step_seconds": 0.6744749373756349, "target_tokens": 16032, "warmup": false}
+{'loss': 8.3521, 'grad_norm': 0.87109375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.05079825834542816}
+{"step": 80, "elapsed_seconds": 54.93614906864241, "step_seconds": 0.6739695826545358, "target_tokens": 15944, "warmup": false}
+{'loss': 8.2992, 'grad_norm': 0.8046875, 'learning_rate': 0.0001185, 'epoch': 0.05805515239477504}
+{"step": 90, "elapsed_seconds": 61.689473350998014, "step_seconds": 0.6705647013150156, "target_tokens": 15824, "warmup": false}
+{'loss': 8.2558, 'grad_norm': 1.1875, 'learning_rate': 0.0001335, 'epoch': 0.06531204644412192}
+{"step": 100, "elapsed_seconds": 68.4303727238439, "step_seconds": 0.6763005061075091, "target_tokens": 16096, "warmup": false}
+{'loss': 8.17, 'grad_norm': 1.21875, 'learning_rate': 0.00014849999999999998, 'epoch': 0.07256894049346879}
+{"step": 110, "elapsed_seconds": 75.16345589561388, "step_seconds": 0.6788571369834244, "target_tokens": 16068, "warmup": false}
+{'loss': 8.1541, 'grad_norm': 3.484375, 'learning_rate': 0.0001635, 'epoch': 0.07982583454281568}
+{"step": 120, "elapsed_seconds": 81.94590593874454, "step_seconds": 0.6787178087979555, "target_tokens": 16120, "warmup": false}
+{'loss': 8.0803, 'grad_norm': 1.0390625, 'learning_rate': 0.00017849999999999997, 'epoch': 0.08708272859216255}
+{"step": 130, "elapsed_seconds": 88.72886871686205, "step_seconds": 0.6807016069069505, "target_tokens": 16131, "warmup": false}
+{'loss': 7.9747, 'grad_norm': 1.0546875, 'learning_rate': 0.0001935, 'epoch': 0.09433962264150944}
+{"step": 140, "elapsed_seconds": 95.49149344488978, "step_seconds": 0.6785491411574185, "target_tokens": 16091, "warmup": false}
+{'loss': 7.9044, 'grad_norm': 0.94921875, 'learning_rate': 0.00020849999999999997, 'epoch': 0.10159651669085631}
+{"step": 150, "elapsed_seconds": 102.27792958403006, "step_seconds": 0.6787990280427039, "target_tokens": 16126, "warmup": false}
+{'loss': 7.8559, 'grad_norm': 0.87890625, 'learning_rate': 0.00022349999999999998, 'epoch': 0.10885341074020319}
+{"step": 160, "elapsed_seconds": 109.04523519892246, "step_seconds": 0.6777470801025629, "target_tokens": 16050, "warmup": false}
+{'loss': 7.723, 'grad_norm': 1.0859375, 'learning_rate': 0.0002385, 'epoch': 0.11611030478955008}
+{"step": 170, "elapsed_seconds": 115.83642714377493, "step_seconds": 0.6787263588048518, "target_tokens": 16104, "warmup": false}
+{'loss': 7.6445, 'grad_norm': 1.0, 'learning_rate': 0.0002535, 'epoch': 0.12336719883889695}
+{"step": 180, "elapsed_seconds": 122.604691199027, "step_seconds": 0.680058004334569, "target_tokens": 16091, "warmup": false}
+{'loss': 7.4881, 'grad_norm': 0.87109375, 'learning_rate': 0.00026849999999999997, 'epoch': 0.13062409288824384}
+{"step": 190, "elapsed_seconds": 129.3845243230462, "step_seconds": 0.680176392197609, "target_tokens": 16078, "warmup": false}
+{'loss': 7.4046, 'grad_norm': 1.5234375, 'learning_rate': 0.00028349999999999995, 'epoch': 0.1378809869375907}
+{"step": 200, "elapsed_seconds": 136.1581443278119, "step_seconds": 0.6775109330192208, "target_tokens": 15969, "warmup": false}
+{'loss': 7.2664, 'grad_norm': 1.7421875, 'learning_rate': 0.0002985, 'epoch': 0.14513788098693758}
+{"step": 210, "elapsed_seconds": 142.92570329084992, "step_seconds": 0.6734069888480008, "target_tokens": 15853, "warmup": false}
+{'loss': 7.1711, 'grad_norm': 0.890625, 'learning_rate': 0.0003, 'epoch': 0.15239477503628446}
+{"step": 220, "elapsed_seconds": 149.66135184606537, "step_seconds": 0.6797330281697214, "target_tokens": 16035, "warmup": false}
+{'loss': 7.0453, 'grad_norm': 1.0859375, 'learning_rate': 0.0003, 'epoch': 0.15965166908563136}
+{"step": 230, "elapsed_seconds": 156.52489711297676, "step_seconds": 0.6773572843521833, "target_tokens": 16046, "warmup": false}
+{'loss': 6.9633, 'grad_norm': 0.86328125, 'learning_rate': 0.0003, 'epoch': 0.16690856313497823}
+{"step": 240, "elapsed_seconds": 163.28313615266234, "step_seconds": 0.6758258817717433, "target_tokens": 16000, "warmup": false}
+{'loss': 6.8579, 'grad_norm': 0.78515625, 'learning_rate': 0.0003, 'epoch': 0.1741654571843251}
+{"step": 250, "elapsed_seconds": 170.0424014008604, "step_seconds": 0.6767239421606064, "target_tokens": 15993, "warmup": false}
+{'loss': 6.7609, 'grad_norm': 0.9609375, 'learning_rate': 0.0003, 'epoch': 0.18142235123367198}
+{"step": 260, "elapsed_seconds": 176.78465335071087, "step_seconds": 0.6743625579401851, "target_tokens": 15897, "warmup": false}
+{'loss': 6.7173, 'grad_norm': 0.74609375, 'learning_rate': 0.0003, 'epoch': 0.18867924528301888}
+{"step": 270, "elapsed_seconds": 183.65521983988583, "step_seconds": 0.7678118520416319, "target_tokens": 15538, "warmup": false}
+{'loss': 6.6417, 'grad_norm': 0.72265625, 'learning_rate': 0.0003, 'epoch': 0.19593613933236576}
+{"step": 280, "elapsed_seconds": 190.3879721588455, "step_seconds": 0.6772709200158715, "target_tokens": 16013, "warmup": false}
+{'loss': 6.5338, 'grad_norm': 0.828125, 'learning_rate': 0.0003, 'epoch': 0.20319303338171263}
+{"step": 290, "elapsed_seconds": 197.163462462835, "step_seconds": 0.6804327820427716, "target_tokens": 16069, "warmup": false}
+{'loss': 6.4601, 'grad_norm': 0.73828125, 'learning_rate': 0.0003, 'epoch': 0.2104499274310595}
+{"step": 300, "elapsed_seconds": 203.9206149620004, "step_seconds": 0.6768772732466459, "target_tokens": 15952, "warmup": false}
+{'loss': 6.388, 'grad_norm': 0.80859375, 'learning_rate': 0.0003, 'epoch': 0.21770682148040638}
+{"step": 310, "elapsed_seconds": 210.69338526483625, "step_seconds": 0.6781964120455086, "target_tokens": 16002, "warmup": false}
+{'loss': 6.3325, 'grad_norm': 0.69921875, 'learning_rate': 0.0003, 'epoch': 0.22496371552975328}
+{"step": 320, "elapsed_seconds": 217.44321440905333, "step_seconds": 0.6820329083129764, "target_tokens": 16089, "warmup": false}
+{'loss': 6.2625, 'grad_norm': 0.7421875, 'learning_rate': 0.0003, 'epoch': 0.23222060957910015}
+{"step": 330, "elapsed_seconds": 224.22135390993208, "step_seconds": 0.6773173292167485, "target_tokens": 16049, "warmup": false}
+{'loss': 6.1937, 'grad_norm': 0.6953125, 'learning_rate': 0.0003, 'epoch': 0.23947750362844702}
+{"step": 340, "elapsed_seconds": 231.00387524766847, "step_seconds": 0.6790870646946132, "target_tokens": 16023, "warmup": false}
+{'loss': 6.1262, 'grad_norm': 0.80859375, 'learning_rate': 0.0003, 'epoch': 0.2467343976777939}
+{"step": 350, "elapsed_seconds": 237.740622560028, "step_seconds": 0.6718583600595593, "target_tokens": 15876, "warmup": false}
+{'loss': 6.0943, 'grad_norm': 0.8046875, 'learning_rate': 0.0003, 'epoch': 0.2539912917271408}
+{"step": 360, "elapsed_seconds": 244.51114125503227, "step_seconds": 0.6783850532956421, "target_tokens": 16017, "warmup": false}
+{'loss': 5.9908, 'grad_norm': 0.73046875, 'learning_rate': 0.0003, 'epoch': 0.2612481857764877}
+{"step": 370, "elapsed_seconds": 251.247748025693, "step_seconds": 0.6787322810851038, "target_tokens": 16033, "warmup": false}
+{'loss': 5.9165, 'grad_norm': 1.015625, 'learning_rate': 0.0003, 'epoch': 0.26850507982583455}
+{"step": 380, "elapsed_seconds": 258.0237060338259, "step_seconds": 0.6812662808224559, "target_tokens": 16092, "warmup": false}
+{'loss': 5.8894, 'grad_norm': 0.6796875, 'learning_rate': 0.0003, 'epoch': 0.2757619738751814}
+{"step": 390, "elapsed_seconds": 264.7832196978852, "step_seconds": 0.6778345932252705, "target_tokens": 16038, "warmup": false}
+{'loss': 5.8247, 'grad_norm': 0.6796875, 'learning_rate': 0.0003, 'epoch': 0.2830188679245283}
+{"step": 400, "elapsed_seconds": 271.56720984494314, "step_seconds": 0.6775280688889325, "target_tokens": 15930, "warmup": false}
+{'loss': 5.7763, 'grad_norm': 0.64453125, 'learning_rate': 0.0003, 'epoch': 0.29027576197387517}
+{"step": 410, "elapsed_seconds": 278.34430885501206, "step_seconds": 0.680439624004066, "target_tokens": 16045, "warmup": false}
+{'loss': 5.7094, 'grad_norm': 0.6328125, 'learning_rate': 0.0003, 'epoch': 0.29753265602322204}
+{"step": 420, "elapsed_seconds": 285.11859878664836, "step_seconds": 0.6808812930248678, "target_tokens": 16154, "warmup": false}
+{'loss': 5.6854, 'grad_norm': 0.69921875, 'learning_rate': 0.0003, 'epoch': 0.3047895500725689}
+{"step": 430, "elapsed_seconds": 291.88706439966336, "step_seconds": 0.6776719246990979, "target_tokens": 16071, "warmup": false}
+{'loss': 5.6547, 'grad_norm': 0.6796875, 'learning_rate': 0.0003, 'epoch': 0.31204644412191584}
+{"step": 440, "elapsed_seconds": 298.67787344101816, "step_seconds": 0.68155807396397, "target_tokens": 16092, "warmup": false}
+{'loss': 5.6135, 'grad_norm': 0.68359375, 'learning_rate': 0.0003, 'epoch': 0.3193033381712627}
+{'train_runtime': 300.0234, 'train_loss': 7.286257545333103, 'epoch': 0.32075471698113206}
+{
+  "train_seconds": 300.0227473867126,
+  "optimizer_steps": 442,
+  "target_tokens": 7065851,
+  "tokens_per_second_including_warmup": 23551.050917124336,
+  "warmup_steps": 10,
+  "measured_steps": 432,
+  "measured_seconds": 292.16521754302084,
+  "tokens_per_second": 23636.318032905972,
+  "seconds_per_optimizer_step": 0.6763083739421779,
+  "peak_allocated_gib": 24.070327281951904,
+  "peak_reserved_gib": 24.31640625,
+  "validation_loss": 5.358500699533788,
+  "validation_target_tokens": 50694,
+  "name": "pack_fa2_liger_bs32",
+  "attention": "flash_attention_2",
+  "mechanism": "packing+flash_attention_2+liger+batch",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9861488993321791
+}
+
+=== pack_fa2_liger_300s  (300s) ===
+/usr/bin/python3 /root/hw2/train.py --config pack_fa2_liger --seconds 300 --output-dir /root/hw2/results/pack_fa2_liger_300s
+{"event": "start", "name": "pack_fa2_liger", "attention": "flash_attention_2", "requested_seconds": 300.0}
+`torch_dtype` is deprecated! Use `dtype` instead!
+You are attempting to use Flash Attention 2 without specifying a torch dtype. This might lead to unexpected behaviour
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"step": 10, "elapsed_seconds": 8.635510025080293, "step_seconds": 0.7249623662792146, "target_tokens": 16037, "warmup": true}
+{'loss': 11.2225, 'grad_norm': 3.46875, 'learning_rate': 1.3499999999999998e-05, 'epoch': 0.007259528130671506}
+{"step": 20, "elapsed_seconds": 15.828233424108475, "step_seconds": 0.7187979770824313, "target_tokens": 15988, "warmup": false}
+{'loss': 11.122, 'grad_norm': 3.578125, 'learning_rate': 2.8499999999999998e-05, 'epoch': 0.014519056261343012}
+{"step": 30, "elapsed_seconds": 23.077382417861372, "step_seconds": 0.72277423273772, "target_tokens": 15928, "warmup": false}
+{'loss': 10.6159, 'grad_norm': 3.6875, 'learning_rate': 4.3499999999999993e-05, 'epoch': 0.021778584392014518}
+{"step": 40, "elapsed_seconds": 30.332526376936585, "step_seconds": 0.7256872090511024, "target_tokens": 16059, "warmup": false}
+{'loss': 9.5873, 'grad_norm': 1.5390625, 'learning_rate': 5.85e-05, 'epoch': 0.029038112522686024}
+{"step": 50, "elapsed_seconds": 37.58216358907521, "step_seconds": 0.7282839980907738, "target_tokens": 16075, "warmup": false}
+{'loss': 8.7908, 'grad_norm': 0.82421875, 'learning_rate': 7.35e-05, 'epoch': 0.036297640653357534}
+{"step": 60, "elapsed_seconds": 44.854345245752484, "step_seconds": 0.7262427597306669, "target_tokens": 15989, "warmup": false}
+{'loss': 8.4189, 'grad_norm': 0.75, 'learning_rate': 8.849999999999998e-05, 'epoch': 0.043557168784029036}
+{"step": 70, "elapsed_seconds": 52.137689124792814, "step_seconds": 0.7313943565823138, "target_tokens": 16032, "warmup": false}
+{'loss': 8.351, 'grad_norm': 0.8984375, 'learning_rate': 0.00010349999999999998, 'epoch': 0.050816696914700546}
+{"step": 80, "elapsed_seconds": 59.44856659183279, "step_seconds": 0.7274360968731344, "target_tokens": 15944, "warmup": false}
+{'loss': 8.2986, 'grad_norm': 0.703125, 'learning_rate': 0.0001185, 'epoch': 0.05807622504537205}
+{"step": 90, "elapsed_seconds": 66.76340083219111, "step_seconds": 0.7263280712068081, "target_tokens": 15824, "warmup": false}
+{'loss': 8.2536, 'grad_norm': 1.0234375, 'learning_rate': 0.0001335, 'epoch': 0.06533575317604355}
+{"step": 100, "elapsed_seconds": 74.06611476792023, "step_seconds": 0.7339189141057432, "target_tokens": 16096, "warmup": false}
+{'loss': 8.1697, 'grad_norm': 0.97265625, 'learning_rate': 0.00014849999999999998, 'epoch': 0.07259528130671507}
+{"step": 110, "elapsed_seconds": 81.34799773618579, "step_seconds": 0.7352580763399601, "target_tokens": 16068, "warmup": false}
+{'loss': 8.1258, 'grad_norm': 2.34375, 'learning_rate': 0.0001635, 'epoch': 0.07985480943738657}
+{"step": 120, "elapsed_seconds": 88.68465952994302, "step_seconds": 0.7362784100696445, "target_tokens": 16120, "warmup": false}
+{'loss': 8.0345, 'grad_norm': 0.92578125, 'learning_rate': 0.00017849999999999997, 'epoch': 0.08711433756805807}
+{"step": 130, "elapsed_seconds": 96.00677776988596, "step_seconds": 0.7358451588079333, "target_tokens": 16131, "warmup": false}
+{'loss': 7.9455, 'grad_norm': 2.015625, 'learning_rate': 0.0001935, 'epoch': 0.09437386569872959}
+{"step": 140, "elapsed_seconds": 103.33809384284541, "step_seconds": 0.7375975078903139, "target_tokens": 16091, "warmup": false}
+{'loss': 7.8869, 'grad_norm': 0.875, 'learning_rate': 0.00020849999999999997, 'epoch': 0.10163339382940109}
+{"step": 150, "elapsed_seconds": 110.68081267783418, "step_seconds": 0.736345374956727, "target_tokens": 16126, "warmup": false}
+{'loss': 7.8231, 'grad_norm': 1.171875, 'learning_rate': 0.00022349999999999998, 'epoch': 0.1088929219600726}
+{"step": 160, "elapsed_seconds": 118.00971259875223, "step_seconds": 0.7317823036573827, "target_tokens": 16050, "warmup": false}
+{'loss': 7.6958, 'grad_norm': 1.1484375, 'learning_rate': 0.0002385, 'epoch': 0.1161524500907441}
+{"step": 170, "elapsed_seconds": 125.36492648301646, "step_seconds": 0.7351601072587073, "target_tokens": 16104, "warmup": false}
+{'loss': 7.6137, 'grad_norm': 1.4140625, 'learning_rate': 0.0002535, 'epoch': 0.12341197822141561}
+{"step": 180, "elapsed_seconds": 132.7014289549552, "step_seconds": 0.7356488588266075, "target_tokens": 16091, "warmup": false}
+{'loss': 7.4543, 'grad_norm': 0.95703125, 'learning_rate': 0.00026849999999999997, 'epoch': 0.1306715063520871}
+{"step": 190, "elapsed_seconds": 140.0477323718369, "step_seconds": 0.7395410379394889, "target_tokens": 16078, "warmup": false}
+{'loss': 7.3879, 'grad_norm': 1.2109375, 'learning_rate': 0.00028349999999999995, 'epoch': 0.13793103448275862}
+{"step": 200, "elapsed_seconds": 147.39662982476875, "step_seconds": 0.7336975797079504, "target_tokens": 15969, "warmup": false}
+{'loss': 7.243, 'grad_norm': 0.89453125, 'learning_rate': 0.0002985, 'epoch': 0.14519056261343014}
+{"step": 210, "elapsed_seconds": 154.74137146119028, "step_seconds": 0.7306139250285923, "target_tokens": 15853, "warmup": false}
+{'loss': 7.144, 'grad_norm': 0.875, 'learning_rate': 0.0003, 'epoch': 0.15245009074410162}
+{"step": 220, "elapsed_seconds": 162.0470198020339, "step_seconds": 0.7367489631287754, "target_tokens": 16035, "warmup": false}
+{'loss': 7.0227, 'grad_norm': 0.828125, 'learning_rate': 0.0003, 'epoch': 0.15970961887477314}
+{"step": 230, "elapsed_seconds": 169.381358273793, "step_seconds": 0.7382204756140709, "target_tokens": 16046, "warmup": false}
+{'loss': 6.9443, 'grad_norm': 0.84375, 'learning_rate': 0.0003, 'epoch': 0.16696914700544466}
+{"step": 240, "elapsed_seconds": 176.71921012876555, "step_seconds": 0.733922733925283, "target_tokens": 16000, "warmup": false}
+{'loss': 6.8316, 'grad_norm': 0.83203125, 'learning_rate': 0.0003, 'epoch': 0.17422867513611615}
+{"step": 250, "elapsed_seconds": 184.04814735380933, "step_seconds": 0.7333940169773996, "target_tokens": 15993, "warmup": false}
+{'loss': 6.7406, 'grad_norm': 0.7734375, 'learning_rate': 0.0003, 'epoch': 0.18148820326678766}
+{"step": 260, "elapsed_seconds": 191.36610434902832, "step_seconds": 0.7324602431617677, "target_tokens": 15897, "warmup": false}
+{'loss': 6.6957, 'grad_norm': 0.7890625, 'learning_rate': 0.0003, 'epoch': 0.18874773139745918}
+{"step": 270, "elapsed_seconds": 198.70478317700326, "step_seconds": 0.7214131378568709, "target_tokens": 15538, "warmup": false}
+{'loss': 6.6191, 'grad_norm': 0.7265625, 'learning_rate': 0.0003, 'epoch': 0.19600725952813067}
+{"step": 280, "elapsed_seconds": 206.01810805080459, "step_seconds": 0.7325852080248296, "target_tokens": 16013, "warmup": false}
+{'loss': 6.5143, 'grad_norm': 0.8046875, 'learning_rate': 0.0003, 'epoch': 0.20326678765880218}
+{"step": 290, "elapsed_seconds": 213.36806301493198, "step_seconds": 0.73639508895576, "target_tokens": 16069, "warmup": false}
+{'loss': 6.4389, 'grad_norm': 0.72265625, 'learning_rate': 0.0003, 'epoch': 0.21052631578947367}
+{"step": 300, "elapsed_seconds": 220.69398142397404, "step_seconds": 0.7315611941739917, "target_tokens": 15952, "warmup": false}
+{'loss': 6.3672, 'grad_norm': 0.84765625, 'learning_rate': 0.0003, 'epoch': 0.2177858439201452}
+{"step": 310, "elapsed_seconds": 228.04449857398868, "step_seconds": 0.7353232749737799, "target_tokens": 16002, "warmup": false}
+{'loss': 6.3204, 'grad_norm': 0.70703125, 'learning_rate': 0.0003, 'epoch': 0.2250453720508167}
+{"step": 320, "elapsed_seconds": 235.36346231680363, "step_seconds": 0.7359312968328595, "target_tokens": 16089, "warmup": false}
+{'loss': 6.2473, 'grad_norm': 0.75390625, 'learning_rate': 0.0003, 'epoch': 0.2323049001814882}
+{"step": 330, "elapsed_seconds": 242.70802715420723, "step_seconds": 0.7332908920943737, "target_tokens": 16049, "warmup": false}
+{'loss': 6.1742, 'grad_norm': 0.70703125, 'learning_rate': 0.0003, 'epoch': 0.2395644283121597}
+{"step": 340, "elapsed_seconds": 250.04905997309834, "step_seconds": 0.7310643428936601, "target_tokens": 16023, "warmup": false}
+{'loss': 6.1077, 'grad_norm': 0.7734375, 'learning_rate': 0.0003, 'epoch': 0.24682395644283123}
+{"step": 350, "elapsed_seconds": 257.3558857291937, "step_seconds": 0.7273238990455866, "target_tokens": 15876, "warmup": false}
+{'loss': 6.0782, 'grad_norm': 0.73828125, 'learning_rate': 0.0003, 'epoch': 0.2540834845735027}
+{"step": 360, "elapsed_seconds": 264.684708986897, "step_seconds": 0.7323380280286074, "target_tokens": 16017, "warmup": false}
+{'loss': 5.9766, 'grad_norm': 0.72265625, 'learning_rate': 0.0003, 'epoch': 0.2613430127041742}
+{"step": 370, "elapsed_seconds": 271.9798827818595, "step_seconds": 0.7339791809208691, "target_tokens": 16033, "warmup": false}
+{'loss': 5.9037, 'grad_norm': 1.375, 'learning_rate': 0.0003, 'epoch': 0.26860254083484575}
+{"step": 380, "elapsed_seconds": 279.31571236718446, "step_seconds": 0.73472690442577, "target_tokens": 16092, "warmup": false}
+{'loss': 5.8831, 'grad_norm': 0.6953125, 'learning_rate': 0.0003, 'epoch': 0.27586206896551724}
+{"step": 390, "elapsed_seconds": 286.6281530591659, "step_seconds": 0.7341309189796448, "target_tokens": 16038, "warmup": false}
+{'loss': 5.8152, 'grad_norm': 0.65234375, 'learning_rate': 0.0003, 'epoch': 0.2831215970961887}
+{"step": 400, "elapsed_seconds": 293.9552447521128, "step_seconds": 0.7314387653023005, "target_tokens": 15930, "warmup": false}
+{'loss': 5.767, 'grad_norm': 0.64453125, 'learning_rate': 0.0003, 'epoch': 0.29038112522686027}
+{'train_runtime': 300.5512, 'train_loss': 7.40250133710269, 'epoch': 0.2969147005444646}
+{
+  "train_seconds": 300.5504218330607,
+  "optimizer_steps": 409,
+  "target_tokens": 6537661,
+  "tokens_per_second_including_warmup": 21752.293542383755,
+  "warmup_steps": 10,
+  "measured_steps": 399,
+  "measured_seconds": 291.9149118079804,
+  "tokens_per_second": 21847.188142944506,
+  "seconds_per_optimizer_step": 0.7316163203207529,
+  "peak_allocated_gib": 16.913743019104004,
+  "peak_reserved_gib": 17.228515625,
+  "validation_loss": 5.489175746618383,
+  "validation_target_tokens": 50694,
+  "name": "pack_fa2_liger",
+  "attention": "flash_attention_2",
+  "mechanism": "packing+flash_attention_2+liger",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "first_batch_nonpad_fraction": 0.9857655650451789
+}
+
+queue finished, failures=6. summaries in /root/hw2/results
