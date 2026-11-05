@@ -1,0 +1,104 @@
+{
+  "name": "lora_alpha_16",
+  "sql": {
+    "exact_match": 0.766,
+    "n_exact": 383,
+    "token_f1": 0.9779289755161276,
+    "single_sql_rate": 1.0,
+    "n": 500
+  },
+  "mmlu": {
+    "mmlu_accuracy": 0.395,
+    "n_correct": 79,
+    "n": 200,
+    "n_unparsed": 0
+  },
+  "mmlu_by_subject": {
+    "abstract_algebra": {
+      "mmlu_accuracy": 0.28,
+      "n_correct": 14,
+      "n": 50,
+      "n_unparsed": 0
+    },
+    "formal_logic": {
+      "mmlu_accuracy": 0.56,
+      "n_correct": 28,
+      "n": 50,
+      "n_unparsed": 0
+    },
+    "global_facts": {
+      "mmlu_accuracy": 0.36,
+      "n_correct": 18,
+      "n": 50,
+      "n_unparsed": 0
+    },
+    "college_chemistry": {
+      "mmlu_accuracy": 0.38,
+      "n_correct": 19,
+      "n": 50,
+      "n_unparsed": 0
+    }
+  },
+  "manual": [
+    {
+      "row_id": 0,
+      "question": "Which organizations were founded in 1972, but became WOSM members until 1977?",
+      "context": "CREATE TABLE table_104858_1 (name_of_member_organization VARCHAR, year_member_organization_was_founded VARCHAR, year_current_scouting_organization_joined_wosm VARCHAR)",
+      "answer": "SELECT name_of_member_organization FROM table_104858_1 WHERE year_member_organization_was_founded = \"1972\" AND year_current_scouting_organization_joined_wosm = \"1977\"",
+      "prediction": "SELECT name_of_member_organization FROM table_104858_1 WHERE year_member_organization_was_founded = \"1972\" AND year_current_scouting_organization_joined_wosm < 1977"
+    },
+    {
+      "row_id": 1,
+      "question": "What opponent has april 10 as the date?",
+      "context": "CREATE TABLE table_name_14 (opponent VARCHAR, date VARCHAR)",
+      "answer": "SELECT opponent FROM table_name_14 WHERE date = \"april 10\"",
+      "prediction": "SELECT opponent FROM table_name_14 WHERE date = \"april 10\""
+    },
+    {
+      "row_id": 2,
+      "question": "How many audition city's are there with an episode air date of June 24, 2010?",
+      "context": "CREATE TABLE table_27615445_1 (audition_city VARCHAR, episode_air_date VARCHAR)",
+      "answer": "SELECT COUNT(audition_city) FROM table_27615445_1 WHERE episode_air_date = \"June 24, 2010\"",
+      "prediction": "SELECT COUNT(audition_city) FROM table_27615445_1 WHERE episode_air_date = \"June 24, 2010\""
+    },
+    {
+      "row_id": 3,
+      "question": "What was the highest pick for Penn State?",
+      "context": "CREATE TABLE table_name_57 (pick__number INTEGER, college VARCHAR)",
+      "answer": "SELECT MAX(pick__number) FROM table_name_57 WHERE college = \"penn state\"",
+      "prediction": "SELECT MAX(pick__number) FROM table_name_57 WHERE college = \"penn state\""
+    },
+    {
+      "row_id": 4,
+      "question": "How many clubs remained when there were 4 winners from the previous round?",
+      "context": "CREATE TABLE table_29566686_1 (clubs_remaining VARCHAR, winners_from_previous_round VARCHAR)",
+      "answer": "SELECT clubs_remaining FROM table_29566686_1 WHERE winners_from_previous_round = 4",
+      "prediction": "SELECT COUNT(clubs_remaining) FROM table_29566686_1 WHERE winners_from_previous_round = \"4\""
+    },
+    {
+      "row_id": 5,
+      "question": "What is the lowest Not Outs with an average lower than 31.25, fewer than 13 matches, and fewer than 327 runs?",
+      "context": "CREATE TABLE table_name_8 (not_outs INTEGER, runs VARCHAR, average VARCHAR, matches VARCHAR)",
+      "answer": "SELECT MIN(not_outs) FROM table_name_8 WHERE average < 31.25 AND matches < 13 AND runs < 327",
+      "prediction": "SELECT MIN(not_outs) FROM table_name_8 WHERE average < 31.25 AND matches < 13 AND runs < 327"
+    },
+    {
+      "row_id": 6,
+      "question": "What is the Street Address of the Building with 17 Floors?",
+      "context": "CREATE TABLE table_name_70 (street_address VARCHAR, floors VARCHAR)",
+      "answer": "SELECT street_address FROM table_name_70 WHERE floors = 17",
+      "prediction": "SELECT street_address FROM table_name_70 WHERE floors = \"17\""
+    },
+    {
+      "row_id": 7,
+      "question": "Who was eliminated by being pinned after a spear at  22:50?",
+      "context": "CREATE TABLE table_29692554_2 (wrestler VARCHAR, method_of_elimination VARCHAR, time VARCHAR)",
+      "answer": "SELECT wrestler FROM table_29692554_2 WHERE method_of_elimination = \"Pinned after a spear\" AND time = \"22:50\"",
+      "prediction": "SELECT wrestler FROM table_29692554_2 WHERE method_of_elimination = \"Pinned after a spear\" AND time = \"22:50\""
+    }
+  ],
+  "batch_size": 8,
+  "sql_max_new_tokens": 128,
+  "mmlu_max_new_tokens": 16,
+  "do_sample": false
+}

@@ -1,0 +1,63 @@
+{
+  "dataset_id": "b-mc2/sql-create-context",
+  "dataset_revision": "9d80a6a118b838d9defc3798d659a54a2ac2ff37",
+  "mmlu_dataset": "cais/mmlu",
+  "mmlu_revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+  "mmlu_subjects": [
+    "abstract_algebra",
+    "formal_logic",
+    "global_facts",
+    "college_chemistry"
+  ],
+  "mmlu_per_subject": 50,
+  "model_name": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 42,
+  "n_raw": 78577,
+  "n_raw_nonempty": 78577,
+  "n_train": 16000,
+  "n_validation": 500,
+  "n_test": 500,
+  "manual_test_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "fingerprint_train": "5d30d763d3b13f348d277df352f974b1d0871cf25f5cbb86cbff4ae319b4ef4a",
+  "files": {
+    "train.jsonl": {
+      "sha256": "a64f301d817a21bc317db5b793a9e9b7b86ddaf1da4d3f978d19c46fc3b658b3",
+      "rows": 16000
+    },
+    "validation.jsonl": {
+      "sha256": "17eab49eb5e623a0586edab24e80443777fc291000d41b752334ff057feb1b06",
+      "rows": 500
+    },
+    "test.jsonl": {
+      "sha256": "fae02778b23d8199be43e1f130e15f569f53550577bf7b0be313d98c56fc2af4",
+      "rows": 500
+    },
+    "mmlu.jsonl": {
+      "sha256": "1c5bfa1e43f610a1190ba36869df0f1a2f8939d08b64f66893ec2f302212480c",
+      "rows": 200
+    }
+  },
+  "tokens": {
+    "n": 16000,
+    "p50": 114,
+    "p95": 148,
+    "max": 248,
+    "over_max_length": 0,
+    "fraction_over_max_length": 0.0,
+    "max_length": 512
+  },
+  "mask": {
+    "note": "plain branch: line; tool branch: missing; SQL rows have no tool calls, so the unpatched tool branch is unused",
+    "assistant_tokens": 24,
+    "sequence_tokens": 111
+  }
+}

@@ -1,0 +1,173 @@
+[
+  {
+    "dir": "outputs/runs/full_ft",
+    "name": "full_ft",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 4089.799849562347,
+    "peak_allocated_gib": 12.821739196777344
+  },
+  {
+    "dir": "outputs/runs/lora_alpha_128",
+    "name": "lora_alpha_128",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 830.2674043858424,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_alpha_16",
+    "name": "lora_alpha_16",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 826.8506930703297,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_alpha_64",
+    "name": "lora_alpha_64",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 827.0636448096484,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_alpha_8",
+    "name": "lora_alpha_8",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 829.1291471077129,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_baseline",
+    "name": "lora_baseline",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 828.1474551809952,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_dropout_0",
+    "name": "lora_dropout_0",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 806.363708563149,
+    "peak_allocated_gib": 11.057223796844482
+  },
+  {
+    "dir": "outputs/runs/lora_dropout_0_1",
+    "name": "lora_dropout_0_1",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 828.488767250441,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_dropout_0_2",
+    "name": "lora_dropout_0_2",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 826.1042602499947,
+    "peak_allocated_gib": 11.366580486297607
+  },
+  {
+    "dir": "outputs/runs/lora_r32_alpha64",
+    "name": "lora_r32_alpha64",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 824.2455482287332,
+    "peak_allocated_gib": 11.44612455368042
+  },
+  {
+    "dir": "outputs/runs/lora_r8_alpha16",
+    "name": "lora_r8_alpha16",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 821.4982120227069,
+    "peak_allocated_gib": 11.326808452606201
+  },
+  {
+    "dir": "outputs/runs/lora_r_32",
+    "name": "lora_r_32",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 825.8759640445933,
+    "peak_allocated_gib": 11.44612455368042
+  },
+  {
+    "dir": "outputs/runs/lora_r_4",
+    "name": "lora_r_4",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 827.5225403849036,
+    "peak_allocated_gib": 11.306922435760498
+  },
+  {
+    "dir": "outputs/runs/lora_r_64",
+    "name": "lora_r_64",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 831.2804750632495,
+    "peak_allocated_gib": 11.605212688446045
+  },
+  {
+    "dir": "outputs/runs/lora_r_8",
+    "name": "lora_r_8",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 821.5202103080228,
+    "peak_allocated_gib": 11.326808452606201
+  },
+  {
+    "dir": "outputs/runs/lora_targets_attn_mlp",
+    "name": "lora_targets_attn_mlp",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 1074.8537938445807,
+    "peak_allocated_gib": 13.475600719451904
+  },
+  {
+    "dir": "outputs/runs/lora_targets_qv",
+    "name": "lora_targets_qv",
+    "status": "ok",
+    "smoke": false,
+    "error_type": null,
+    "train_seconds": 764.222226052545,
+    "peak_allocated_gib": 10.852763652801514
+  },
+  {
+    "dir": "outputs/smoke/full_ft",
+    "name": "full_ft",
+    "status": "ok",
+    "smoke": true,
+    "error_type": null,
+    "train_seconds": 4.607470921240747,
+    "peak_allocated_gib": 12.821730613708496
+  },
+  {
+    "dir": "outputs/smoke/lora_baseline",
+    "name": "lora_baseline",
+    "status": "ok",
+    "smoke": true,
+    "error_type": null,
+    "train_seconds": 1.409534752368927,
+    "peak_allocated_gib": 8.662243843078613
+  }
+]
