@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{geometry}
+\geometry{a4paper, top=2.3cm, bottom=2.3cm, left=2.3cm, right=2.3cm}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{polyglossia}
+
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Menlo}
+\newfontfamily\cyrillicfont{Times New Roman}
+\newfontfamily\cyrillicfontsf{Times New Roman}
+\newfontfamily\cyrillicfonttt{Times New Roman}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  unicode=true,
+  bookmarks=true
+]{hyperref}
+
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+\setlist{itemsep=0.25em, topsep=0.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\hbadness=4000
+\setlength{\parindent}{1.2em}
+\hypersetup{
+  pdftitle={Домашнее задание 5: RL для function calling},
+  pdfauthor={HSE LLM},
+  pdfsubject={Отчёт по обучению Qwen3.5-2B на ToolACE}
+}
+
+\definecolor{basec}{HTML}{9AA4B2}
+\definecolor{rlone}{HTML}{1F4E79}
+\definecolor{rltwo}{HTML}{B85C38}
+\definecolor{rlthree}{HTML}{5C5C5C}
+
+\begin{document}
+
+\begin{center}
+{\LARGE RL для function calling}\\[0.45em]
+{\large Qwen3.5-2B на ToolACE, оценка BFCL}\\[0.55em]
+{HSE x Avito, курс LLM \quad 13 ноября 2026}
+\end{center}
+
+\vspace{0.8em}
+
+\section{Постановка}
+
+Модель одна: \texttt{Qwen/\allowbreak Qwen3.\allowbreak 5-\allowbreak 2B}, ревизия \texttt{15852e8c\allowbreak 16360a2f\allowbreak ea060d61\allowbreak 5a32b452\allowbreak 70f8a8fc}. Обучение только RL, без SFT. Данные только \texttt{Team-\allowbreak ACE/\allowbreak ToolACE}, ревизия \texttt{6bda777c\allowbreak 88d21e5a\allowbreak 204703c1\allowbreak ee45597a\allowbreak 8fa4f734}. Метрика~--- \texttt{overall} из нетронутого \texttt{evaluate.py} на 350 примерах BFCL. Overall считается как невзвешенное среднее пяти групп.
+
+LoRA ранга 16 сливается в полные веса до оценки. Токенизатор, \texttt{bfcl.jsonl}, \texttt{evaluate.py} и параметры финальной генерации оставлены как в задании: температура 0, 1024 новых токена, thinking выключен, сид 42. Хеш бенчмарка во всех четырёх \texttt{metrics.json} совпадает.
+
+Прогон выполнен на RTX A6000 (48~ГБ) системным Python 3.12. В \texttt{metrics.json} записаны numpy 2.2.6, vLLM 0.22.0, transformers 5.9.0, torch 2.11.0, TRL 1.16.0 и bfcl-eval 2026.3.23. Dockerfile из задания в этом прогоне не использовался.
+
+\section{Данные}
+
+В сыром сплите train 11300 диалогов. Отброшены 735 диалогов без инструментов и 109 со сломанным списком вызовов. Осталось 10456. Индексы диалогов перемешаны сидом 42, 10\% уведены в валидацию до раскрутки: 9418 обучающих и 1038 валидационных диалогов. Части одного диалога остаются в одном сплите.
+
+Каждый ход ассистента становится отдельным примером: промпт~--- история до этого хода, эталон~--- вызовы этого хода. После раскрутки 11617 обучающих строк и 1276 валидационных. Ходов с вызовом 9855, без вызова 3038, доля вызовов 0.764. Медиана числа инструментов~--- 3, 90-й перцентиль~--- 6, максимум~--- 9. Английские и китайские диалоги оставлены вместе, без перебалансировки.
+
+История сообщений состоит из реплик пользователя и ассистента. Схемы инструментов извлекаются из системной строки ToolACE и передаются полем \texttt{tools}. Прошлые вызовы записаны XML в стиле Qwen3-Coder. Шаблон чата отклонил структурные \texttt{tool\_\allowbreak calls}: аргументы в датасете лежат JSON-строкой, а шаблон вызывает у них \texttt{items}. В \texttt{run\_\allowbreak config.\allowbreak json} стоит \texttt{structured\_\allowbreak tool\_\allowbreak calls=false}.
+
+На обучении оставлены промпты не длиннее 3584 токенов: контекст 4096 минус 512 токенов ответа. Сохранено 11607 примеров, отброшено 10 длинных, ошибок рендера 0. Медиана длины промпта~--- 742 токена, 90-й перцентиль~--- 1270, максимум~--- 3568. Валидация внутри обучения берёт 64 промпта из валидационного сплита, порядок перемешан сидом 42, на каждый промпт генерируются 4 ответа.
+
+\section{Награда}
+
+Ответ разбирается тем же XML, что и \texttt{Qwen3Cod\allowbreak erToolPa\allowbreak rser} в vLLM. На контрольных строках, включая незакрытый вызов, локальный разбор совпал с vLLM. Для награды этого мало. Если числа открывающих и закрывающих тегов расходятся, \texttt{markup\_\allowbreak error} возвращает \texttt{unbalanced}, и награда равна 0, даже когда из хвоста достался частичный вызов.
+
+Пустой текст, обрезка по длине и сломанная разметка дают 0. Успешный отказ от вызова~--- это непустой текст без вызовов и без битой разметки. Если эталон непуст, а разобранных вызовов нет, награда 0. Если пересечение имён пустое, награда тоже 0: частичный балл за аргументы чужой функции не начисляется.
+
+\[
+R =
+\begin{cases}
+0, & \text{пустой, обрезанный или сломанный ответ;}\\
+0, & \text{эталон пуст, а вызов есть;}\\
+1, & \text{эталон пуст, вызова нет и разметка цела;}\\
+0, & \text{эталон непуст и } F_1 = 0;\\
+0.3 F_1 + 0.7 A, & \text{иначе.}
+\end{cases}
+\]
+
+\(F_1\)~--- F1 по мультимножеству имён. \(A\)~--- средняя точность аргументов по сопоставленным вызовам одного имени: число верных золотых ключей делится на число золотых ключей плюс лишние ключи предсказания. При пяти и менее вызовах назначение перебирается, иначе берётся жадное. Строки сравниваются после срезки крайних пробелов, регистр значим, логическое значение числу не равно.
+
+Бинарная награда равна 1 только при точном совпадении: верный отказ либо \(F_1 = A = 1\). Вес 0.7 стоит на аргументах, потому что AST-чекер BFCL при верном имени чаще всего спотыкается о значение. В прогонах стояли эти две формулы, shaped и binary.
+
+\begin{table}[ht]
+\centering
+\caption{Примеры награды на фиксированных вызовах из \texttt{tests/test\_reward.py}.}
+\label{tab:reward}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Ситуация & shaped & binary \\
+\midrule
+Точное совпадение, в том числе другой порядок параллельных вызовов & 1.00 & 1 \\
+Верное имя, аргумент неверный & 0.30 & 0 \\
+Один из двух аргументов верный или один лишний ключ & 0.65 & 0 \\
+Пустой текст, обрезка, незакрытый тег, скобки ToolACE вместо XML & 0 & 0 \\
+Непустая проза, когда вызова быть не должно & 1.00 & 1 \\
+Вызов при пустом эталоне & 0 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Три запуска}
+
+Общие настройки рассчитаны на 40~ГБ и на A6000 оставлены теми же. LoRA: ранг 16, alpha 32, dropout 0, цель \texttt{all-linear}. Learning rate \(10^{-5}\), 4 генерации, batch 4, накопление градиента 4, длина ответа 512, температура сэмплирования 1, \(\beta = 0\) (член KL выключен), 400 шагов, сохранение и валидация каждые 100 шагов, 64 валидационных промпта, colocated vLLM при 0.4 памяти GPU, bf16, gradient checkpointing, сид 42. Обучение идёт с локального снимка весов. Иначе \texttt{evaluate.py} подставил бы ревизию и снова загрузил базовую модель. В журнале награды на каждый из 400 обучающих шагов приходится 16 оценок.
+
+TRL 1.16 по умолчанию учит DAPO. В конфиг явно записан \texttt{grpo} или \texttt{dr\_\allowbreak grpo}. Чекпоинт выбирается по \texttt{eval\_\allowbreak rewards/\allowbreak reward\_\allowbreak func/\allowbreak mean}, после чего LoRA сливается в \texttt{checkpoints/\allowbreak rl1}, \texttt{checkpoints/\allowbreak rl2} и \texttt{checkpoints/\allowbreak rl3}. Эти полные веса оценивает тот же \texttt{evaluate.py}.
+
+\begin{itemize}
+\item rl1: \texttt{loss\_\allowbreak type=grpo}, shaped-награда. Гипотеза: частичный балл даёт ненулевой advantage на почти верных вызовах.
+\item rl2: \texttt{loss\_\allowbreak type=dr\_\allowbreak grpo} и \texttt{scale\_\allowbreak rewards=none}, та же награда. Гипотеза: без деления advantage на стандартное отклонение и с нормировкой на фиксированную длину длинные ответы не занижаются относительно коротких.
+\item rl3: \texttt{loss\_\allowbreak type=grpo}, бинарная награда. Гипотеза пары rl1/rl3: плотная награда лучше точного совпадения.
+\end{itemize}
+
+Между rl1 и rl2 меняется только лосс, между rl1 и rl3~--- только награда. Пара rl2/rl3 меняет сразу две оси, поэтому по ней эффект не разделяется. PEFT принял исключение vision-модулей и сообщил, что под шаблон не попал ни один модуль. Обучение из-за этого предупреждения не останавливалось.
+
+\section{Результаты BFCL}
+
+\begin{table}[ht]
+\centering
+\caption{Группы BFCL. Multiple усредняет \texttt{multiple} и \texttt{live\_multiple}, Irrelevance усредняет \texttt{irrelevance} и \texttt{live\_irrelevance}. Overall~--- среднее пяти групп. Значения округлены до трёх знаков, точные лежат в \texttt{metrics.json}.}
+\label{tab:groups}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Запуск & Overall & Simple & Multiple & Parallel & Par.+mult. & Irrel. \\
+\midrule
+Baseline & 0.689 & 0.680 & 0.787 & 0.560 & 0.800 & 0.620 \\
+rl1, GRPO, shaped, шаг 300 & \textbf{0.785} & 0.820 & 0.807 & 0.720 & 0.840 & 0.740 \\
+rl2, Dr.\,GRPO, shaped, шаг 400 & 0.771 & 0.780 & 0.793 & 0.700 & 0.860 & 0.720 \\
+rl3, GRPO, binary, шаг 400 & 0.759 & 0.820 & 0.793 & 0.720 & 0.840 & 0.620 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Лучший результат~--- rl1, плюс 0.096 к бейзлайну. Крупные сдвиги rl1: Parallel \(+0.160\), Simple \(+0.140\), Irrelevance \(+0.120\). Разница rl1 и rl3 равна 0.027 и почти целиком сидит в Irrelevance: 0.740 против 0.620. Simple, Parallel и Parallel multiple у этих двух запусков совпали, Multiple выше у rl1 на 0.013. Разница rl1 и rl2 равна 0.015. rl2 выше rl1 только в Parallel multiple: 0.860 против 0.840.
+
+\begin{table}[ht]
+\centering
+\caption{Число верных примеров по категориям.}
+\label{tab:cats}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Категория & Всего & Base & rl1 & rl2 & rl3 \\
+\midrule
+simple & 50 & 34 & 41 & 39 & 41 \\
+multiple & 75 & 60 & 65 & 65 & 65 \\
+live multiple & 75 & 58 & 56 & 54 & 54 \\
+parallel & 50 & 28 & 36 & 35 & 36 \\
+parallel multiple & 50 & 40 & 42 & 43 & 42 \\
+irrelevance & 25 & 16 & 18 & 19 & 16 \\
+live irrelevance & 25 & 15 & 19 & 17 & 15 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Группа Multiple выглядит почти плоской: обычная \texttt{multiple} выросла с 60 из 75 до 65 из 75 у всех трёх запусков, а \texttt{live\_\allowbreak multiple} упала с 58 из 75 у базы до 56 у rl1 и 54 у rl2 и rl3. У rl3 обе категории Irrelevance совпали с базой поштучно, 16 из 25 и 15 из 25.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=4.2pt,
+  width=\textwidth,
+  height=6.3cm,
+  ymin=0, ymax=1,
+  ylabel={точность группы},
+  symbolic x coords={Simple, Multiple, Parallel, Pmult, Irrel},
+  xtick=data,
+  xticklabels={Simple, Multiple, Parallel, {Par.+mult.}, Irrel.},
+  enlarge x limits=0.16,
+  legend style={at={(0.5,-0.24)}, anchor=north, legend columns=4, draw=none},
+  ymajorgrids=true,
+  grid style={dashed, gray!35},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[fill=basec, draw=basec] coordinates {(Simple,0.680) (Multiple,0.787) (Parallel,0.560) (Pmult,0.800) (Irrel,0.620)};
+\addplot[fill=rlone, draw=rlone] coordinates {(Simple,0.820) (Multiple,0.807) (Parallel,0.720) (Pmult,0.840) (Irrel,0.740)};
+\addplot[fill=rltwo, draw=rltwo] coordinates {(Simple,0.780) (Multiple,0.793) (Parallel,0.700) (Pmult,0.860) (Irrel,0.720)};
+\addplot[fill=rlthree, draw=rlthree] coordinates {(Simple,0.820) (Multiple,0.793) (Parallel,0.720) (Pmult,0.840) (Irrel,0.620)};
+\legend{Baseline, rl1, rl2, rl3}
+\end{axis}
+\end{tikzpicture}
+\caption{Те же групповые точности, что в таблице~\ref{tab:groups}.}
+\label{fig:bars}
+\end{figure}
+
+\section{Кривые награды}
+
+Кривая лосса лежит в \texttt{trainer\_\allowbreak state.\allowbreak json} на машине с GPU и в локальное дерево не попала. Ниже построены кривые награды: по валидационной награде выбирался чекпоинт.
+
+На шагах 100, 200 и 300 в журнале 272 записи. Первые 256~--- валидация, 64 промпта по 4 ответа. Их среднее на шаге 300 для rl1 равно 0.861055 и совпадает с \texttt{best\_\allowbreak checkpoint.\allowbreak json}. Последние 16~--- обучающий микробатч того же шага. На шаге 400 в журнале только валидация. Для rl2 и rl3 её среднее совпадает с выбранным чекпоинтом: 0.857509 и 0.648438.
+
+\begin{table}[ht]
+\centering
+\caption{Средняя награда на 256 валидационных ответах. Жирным отмечен шаг, взятый на BFCL. У rl3 шкала бинарная: это доля точных ответов.}
+\label{tab:eval}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Шаг & rl1 & rl2 & rl3 \\
+\midrule
+100 & 0.831 & 0.830 & 0.594 \\
+200 & 0.828 & 0.827 & 0.625 \\
+300 & \textbf{0.861} & 0.839 & 0.629 \\
+400 & 0.855 & \textbf{0.858} & \textbf{0.648} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,
+  height=6.2cm,
+  ymin=0, ymax=1,
+  xmin=50, xmax=450,
+  xtick={100,200,300,400},
+  xlabel={шаг},
+  ylabel={валидационная награда},
+  legend style={at={(0.5,-0.28)}, anchor=north, legend columns=3, draw=none},
+  ymajorgrids=true,
+  grid style={dashed, gray!35},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[rlone, mark=*, thick] table[x index=0, y index=1] {data/eval_reward.dat};
+\addplot[rltwo, mark=*, thick] table[x index=0, y index=2] {data/eval_reward.dat};
+\addplot[rlthree, mark=*, thick] table[x index=0, y index=3] {data/eval_reward.dat};
+\legend{{rl1, shaped},{rl2, shaped},{rl3, binary}}
+\end{axis}
+\end{tikzpicture}
+\caption{Валидационная награда. У rl3 это доля точных ответов, у rl1 и rl2~--- shaped-среднее.}
+\label{fig:eval}
+\end{figure}
+
+Доля точных валидационных ответов на выбранных шагах: rl1 на шаге 300~--- 0.656, rl2 на шаге 400~--- 0.656, rl3 на шаге 400~--- 0.648. На шаге 400 у rl1 та же доля точных ответов, что у rl3, 0.648, а shaped-среднее равно 0.855. Разница шкал здесь~--- частичный балл.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth,
+  height=6.6cm,
+  ymin=0, ymax=1,
+  xmin=0, xmax=399,
+  xlabel={шаг},
+  ylabel={награда на обучающем микробатче},
+  legend style={at={(0.5,-0.24)}, anchor=north, legend columns=3, draw=none},
+  ymajorgrids=true,
+  grid style={dashed, gray!35},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[forget plot, rlone, opacity=0.22, thin] table[x index=0, y index=1] {data/train_reward.dat};
+\addplot[forget plot, rltwo, opacity=0.22, thin] table[x index=0, y index=2] {data/train_reward.dat};
+\addplot[forget plot, rlthree, opacity=0.22, thin] table[x index=0, y index=3] {data/train_reward.dat};
+\addplot[rlone, thick] table[x index=0, y index=4] {data/train_reward.dat};
+\addplot[rltwo, thick] table[x index=0, y index=5] {data/train_reward.dat};
+\addplot[rlthree, thick] table[x index=0, y index=6] {data/train_reward.dat};
+\legend{rl1, rl2, rl3}
+\end{axis}
+\end{tikzpicture}
+\caption{Обучающая награда. Бледные линии~--- среднее 16 ответов шага, жирные~--- центрированное окно до девяти шагов. Один микробатч шумный: у rl1 на шаге 90 среднее равно 0.41, а валидация на соседних контрольных точках остаётся около 0.83.}
+\label{fig:train}
+\end{figure}
+
+\FloatBarrier
+
+Среднее по шагам 1--40 и по шагам 361--399: rl1 вырастает с 0.769 до 0.838, rl2~--- с 0.780 до 0.841, rl3~--- с 0.619 до 0.670. Во всём журнале rl1, вместе с валидацией, 2050 из 7424 ответов получили промежуточную shaped-награду. У rl3 таких значений нет: 4812 ответов с наградой 1 и 2014 с наградой 0. Обрезка редкая: 42, 36 и 52 ответа у rl1, rl2 и rl3.
+
+\section{Ответы на вопросы}
+
+\paragraph{1. Почему такая награда?}
+Точное совпадение редкое, а типичный промах при верном имени~--- неверный аргумент. Shaped-награда даёт такому ответу 0.30 или 0.65 и ненулевой advantage. Пустой, обрезанный и разметочно сломанный ответ получает 0: мусор и пустая строка остаются нулём, а успешный отказ записан отдельным случаем. Бинарная формула оставлена третьим запуском как контроль.
+
+\paragraph{2. Какое изменение сильнее?}
+Смена награды. rl1 и rl3 отличаются только ею: overall 0.785 против 0.759, разница 0.027. rl1 и rl2 отличаются только лоссом: 0.785 против 0.771, разница 0.015. Сид, данные, LoRA, learning rate, batch, число генераций и число шагов общие. Почти вся разница rl1 и rl3 сидит в Irrelevance. На примерах без вызова обе формулы ставят одну и ту же метку, 1 или 0. Меняется политика на примерах с вызовом: частичный балл даёт градиент там, где бинарная награда часто оставляет всю группу в нуле.
+
+По overall гипотеза rl2 слабее результата rl1: Dr.\,GRPO ниже GRPO на 0.015 и выше только в Parallel multiple. Обрезка на обучении редкая, так что занижение длинных ответов здесь слабый рычаг. Прогон один, без повторных сидов. Разница 0.015 меньше разницы 0.027, а у награды ещё и цельный рисунок по категориям: Irrelevance rl3 совпала с базой.
+
+\paragraph{3. Совпадает ли рост награды с ростом BFCL?}
+Порядок один: rl1, затем rl2, затем rl3, все три выше базы. У rl1 выбран шаг 300, где валидация 0.861, а на шаге 400 уже 0.855. BFCL посчитан для выбранного шага. Шкалы разные. Shaped-среднее около 0.86, а overall rl1 равен 0.785. Чекер BFCL ставит 0 за каноническую форму значения: \texttt{luxury room} вместо \texttt{luxury}, 3 вместо 0.03, \texttt{Euro} вместо \texttt{EUR}. Наша награда после срезки пробелов считает такие строки разными и даёт частичный балл, если имя и остальные ключи верны. Валидация идёт по 64 промптам ToolACE, BFCL~--- по другому набору. У rl3 бинарное среднее 0.648 стоит рядом с долей точных ответов rl1 на шаге 400, тоже 0.648. BFCL при этом различает запуски за счёт Irrelevance и небольшой разницы в Multiple.
+
+\paragraph{4. Одинаковая награда внутри группы.}
+Если все \(G\) ответов на запрос получили одну награду, числитель advantage равен нулю и в GRPO, и в Dr.\,GRPO. Градиента с этой группы нет. TRL 1.16 оставляет такие группы в батче: dynamic sampling из DAPO в этой версии отсутствует. Бинарная награда порождает больше таких групп, потому что промежуточных значений нет.
+
+\paragraph{5. Ошибки лучшей модели.}
+У rl1 чекер отклонил 73 из 350 ответов. Относительно базы исправлено 40 примеров, испорчено 14, 59 остались неверными. Починка: simple 9, multiple 9, parallel 9, irrelevance 4, live irrelevance 4, parallel multiple 3, live multiple 2. Порча: multiple 4, live multiple 4, simple 2, irrelevance 2, parallel 1, parallel multiple 1.
+
+\begin{table}[ht]
+\centering
+\caption{Ошибки rl1 по сообщению чекера.}
+\label{tab:err}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Тип & Число \\
+\midrule
+Неверное значение аргумента & 32 \\
+Лишний вызов & 11 \\
+Неверное число вызовов & 7 \\
+Неверное имя функции & 7 \\
+Пропущенный вызов & 6 \\
+Пропущенный параметр & 6 \\
+Прочие сообщения чекера & 4 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+В \texttt{predictions.jsonl} сохранены ответ модели и вердикт чекера. Шесть ответов rl1:
+
+\begin{itemize}
+\item \texttt{irrelevance\_\allowbreak 11}. Лишний вызов \texttt{get\_\allowbreak closest\_\allowbreak prime} с аргументом 30. Чекер: вызов инструмента не требовался.
+\item \texttt{simple\_\allowbreak 225}. Вызова нет. Модель просит уточнить демографию и сама называет \texttt{psych\_\allowbreak research.\allowbreak get\_\allowbreak preference}. Чекер: ожидался вызов.
+\item \texttt{simple\_\allowbreak 386}. Имя \texttt{book\_\allowbreak hotel} верное, \texttt{room\_\allowbreak type} равен \texttt{luxury room}. Чекер ждёт \texttt{luxury} или \texttt{Luxury}.
+\item \texttt{simple\_\allowbreak 150}. \texttt{calculate\_\allowbreak roi}, \texttt{annual\_\allowbreak interest\_\allowbreak rate} равен 3. Чекер ждёт 0.03.
+\item \texttt{parallel\_\allowbreak 104}. Один вызов \texttt{calculate\_\allowbreak entropy\_\allowbreak change}. Чекер: неверное число функций.
+\item \texttt{live\_\allowbreak multiple\_\allowbreak 902-\allowbreak 185-\allowbreak 12}. Вызвана \texttt{Payment\_\allowbreak 1\_\allowbreak RequestPayment}, чекер ждал \texttt{Payment\_\allowbreak 1\_\allowbreak MakePayment}.
+\end{itemize}
+
+Главный остаток~--- канонизация значения при верном имени. На этом слое shaped-награда ToolACE и AST-чекер BFCL расходятся.
+
+\section{Воспроизведение}
+
+Сид 42. Полная последовательность записана в \texttt{run\_\allowbreak on\_\allowbreak a100.\allowbreak sh}: тесты, \texttt{prepare\_\allowbreak data.\allowbreak py}, \texttt{check\_\allowbreak parser.\allowbreak py}, один smoke-шаг, база \texttt{evaluate.\allowbreak py Qwen/\allowbreak Qwen3.\allowbreak 5-\allowbreak 2B}, затем для каждого запуска обучение, \texttt{merge\_\allowbreak lora.\allowbreak py} и оценка. Конфиги: \texttt{configs/\allowbreak rl1\_\allowbreak grpo\_\allowbreak shaped.\allowbreak json}, \texttt{configs/\allowbreak rl2\_\allowbreak drgrpo\_\allowbreak shaped.\allowbreak json}, \texttt{configs/\allowbreak rl3\_\allowbreak grpo\_\allowbreak binary.\allowbreak json}.
+
+Результаты лежат в \texttt{results/\allowbreak base}, \texttt{results/\allowbreak rl1}, \texttt{results/\allowbreak rl2} и \texttt{results/\allowbreak rl3}: в каждом каталоге \texttt{metrics.json} и \texttt{predictions.jsonl}. Журналы~--- \texttt{outputs/\allowbreak rl1}, \texttt{outputs/\allowbreak rl2}, \texttt{outputs/\allowbreak rl3}: \texttt{reward\_\allowbreak log.\allowbreak jsonl}, \texttt{best\_\allowbreak checkpoint.\allowbreak json}, \texttt{run\_\allowbreak config.\allowbreak json}, \texttt{resolved\_\allowbreak grpo.\allowbreak json}. Сводка данных~--- \texttt{data/\allowbreak manifest.\allowbreak json}, \texttt{data/\allowbreak eda.\allowbreak json}, \texttt{data/\allowbreak token\_\allowbreak stats.\allowbreak json}. Слитые веса остались на машине обучения в \texttt{checkpoints/\allowbreak rl1}, \texttt{checkpoints/\allowbreak rl2} и \texttt{checkpoints/\allowbreak rl3}.
+
+Для линейного внимания Qwen3.5 на этой машине собрана \texttt{causal-conv1d} 1.7.0 под архитектуру sm\_86. Пакет \texttt{flash-attn} снят: его бинарник не совпал с torch 2.11.
+
+\end{document}
