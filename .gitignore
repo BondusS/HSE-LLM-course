@@ -1,0 +1,62 @@
+# Homework outputs (dataset shards, checkpoints, trainer state)
+HomeWork1/output_dir/
+HomeWork2/data/
+HomeWork2/results/*.stale
+HomeWork2/results/*.stale*/
+HomeWork3/outputs/full_sft/
+HomeWork3/**/checkpoint-*/
+HomeWork3/.venv/
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors / IDE
+.idea/
+.vscode/
+.zcodeignore
+.zcode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+
+# HomeWork4: frozen split, checkpoints, adapters
+HomeWork4/data/
+HomeWork4/outputs/
+HomeWork4/.venv/
+HomeWork4/**/checkpoint-*/
+
+# HomeWork5: ToolACE cache, RL runs, merged weights, eval dumps
+HomeWork5/data/
+HomeWork5/outputs/
+HomeWork5/checkpoints/
+HomeWork5/results/
+HomeWork5/**/checkpoint-*/
+HomeWork5/evaluate.py
+HomeWork5/bfcl.jsonl
