@@ -1,0 +1,690 @@
+2026-11-19 02:33:15.224 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-11-19 02:33:15.232 - aiperf.config.resolution.resolvers - INFO - [OK] Tokenizer Qwen/Qwen3-8B detected
+2026-11-19 02:33:15.232 - aiperf.config.resolution.resolvers - INFO - 1 tokenizer validated | 0.0s
+2026-11-19 02:33:15.232 - aiperf.config.resolution.resolvers - INFO - HF cache hit (skipping prefetch): ['Qwen/Qwen3-8B']
+2026-11-19 02:33:15.590 - GPUTelemetryJSONLWriter_34fdf662 - INFO - GPU telemetry export enabled: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/gpu_telemetry_export.jsonl
+2026-11-19 02:33:15.599 - OTelMetricsResultsProcessor_b83397a2 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-11-19 02:33:15.599 - RecordExportJSONLWriter_7b8860d3 - INFO - Record metrics export enabled: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/profile_export.jsonl
+2026-11-19 02:33:15.609 - _ServiceRegistry - INFO - Registered: Worker_Manager ('worker_manager') [0/0]
+2026-11-19 02:33:15.610 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-19 02:33:15.610 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-11-19 02:33:15.645 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://localhost:8000/metrics']
+2026-11-19 02:33:15.921 - OutputsJsonRecordProcessor_7746f573 - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_9e3fba9d.jsonl
+2026-11-19 02:33:15.930 - OutputsJsonRecordProcessor_e365ccf7 - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_6e9047b6.jsonl
+2026-11-19 02:33:16.013 - OutputsJsonRecordProcessor_09a14f7d - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_262b7b87.jsonl
+2026-11-19 02:33:16.022 - _ServiceRegistry - INFO - Registered: Server_Metrics_Manager ('server_metrics_manager') [0/0]
+2026-11-19 02:33:16.023 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-19 02:33:16.023 - _ServiceRegistry - INFO - Registered: Gpu_Telemetry_Manager ('gpu_telemetry_manager') [0/0]
+2026-11-19 02:33:16.023 - system_controller - INFO - Registered Gpu Telemetry Manager (id: 'gpu_telemetry_manager')
+2026-11-19 02:33:16.023 - _ServiceRegistry - INFO - Registered: Dataset_Manager ('dataset_manager') [0/0]
+2026-11-19 02:33:16.023 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-19 02:33:16.024 - _ServiceRegistry - INFO - Registered: Records_Manager ('records_manager') [0/0]
+2026-11-19 02:33:16.023 - OutputsJsonRecordProcessor_0ec0cbce - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_de571418.jsonl
+2026-11-19 02:33:16.024 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-19 02:33:16.024 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_262b7b87') [0/0]
+2026-11-19 02:33:16.024 - system_controller - INFO - Registered Record Processor (id: 'record_processor_262b7b87')
+2026-11-19 02:33:16.024 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_6e9047b6') [0/0]
+2026-11-19 02:33:16.024 - system_controller - INFO - Registered Record Processor (id: 'record_processor_6e9047b6')
+2026-11-19 02:33:16.025 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_9e3fba9d') [0/0]
+2026-11-19 02:33:16.025 - system_controller - INFO - Registered Record Processor (id: 'record_processor_9e3fba9d')
+2026-11-19 02:33:16.025 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-11-19 02:33:16.025 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-11-19 02:33:16.025 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-11-19 02:33:16.030 - OutputsJsonRecordProcessor_6b56d10c - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_bed36f03.jsonl
+2026-11-19 02:33:16.104 - system_controller - INFO - Registered Record Processor (id: 'record_processor_9e3fba9d')
+2026-11-19 02:33:16.108 - system_controller - INFO - Registered Record Processor (id: 'record_processor_6e9047b6')
+2026-11-19 02:33:16.109 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_de571418') [0/0]
+2026-11-19 02:33:16.110 - system_controller - INFO - Registered Record Processor (id: 'record_processor_de571418')
+2026-11-19 02:33:16.110 - system_controller - INFO - Registered Record Processor (id: 'record_processor_de571418')
+2026-11-19 02:33:16.110 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_bed36f03') [0/0]
+2026-11-19 02:33:16.110 - system_controller - INFO - Registered Record Processor (id: 'record_processor_bed36f03')
+2026-11-19 02:33:16.111 - OutputsJsonRecordProcessor_74cf3c26 - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_3c4b26ab.jsonl
+2026-11-19 02:33:16.119 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_3c4b26ab') [0/0]
+2026-11-19 02:33:16.120 - system_controller - INFO - Registered Record Processor (id: 'record_processor_3c4b26ab')
+2026-11-19 02:33:16.120 - system_controller - INFO - Registered Record Processor (id: 'record_processor_3c4b26ab')
+2026-11-19 02:33:16.120 - system_controller - INFO - Registered Record Processor (id: 'record_processor_262b7b87')
+2026-11-19 02:33:16.122 - OutputsJsonRecordProcessor_33d598cd - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_6316b1c5.jsonl
+2026-11-19 02:33:16.129 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_6316b1c5') [0/0]
+2026-11-19 02:33:16.130 - system_controller - INFO - Registered Record Processor (id: 'record_processor_6316b1c5')
+2026-11-19 02:33:16.130 - system_controller - INFO - Registered Record Processor (id: 'record_processor_6316b1c5')
+2026-11-19 02:33:16.207 - OutputsJsonRecordProcessor_ea075679 - INFO - OutputsJsonRecordProcessor initialized: /root/HomeWork6/results/task1/08_spec_draft_k3/profile/output_fragments/output_fragments_record_processor_d1d2343c.jsonl
+2026-11-19 02:33:16.217 - _ServiceRegistry - INFO - Registered: Record_Processor ('record_processor_d1d2343c') [0/0]
+2026-11-19 02:33:16.217 - system_controller - INFO - Registered Record Processor (id: 'record_processor_d1d2343c')
+2026-11-19 02:33:16.218 - system_controller - INFO - Registered Record Processor (id: 'record_processor_d1d2343c')
+2026-11-19 02:33:16.704 - _ServiceRegistry - INFO - Registered: Worker ('worker_adb0acb6') [0/0]
+2026-11-19 02:33:16.705 - system_controller - INFO - Registered Worker (id: 'worker_adb0acb6')
+2026-11-19 02:33:16.705 - _ServiceRegistry - INFO - Registered: Timing_Manager ('timing_manager') [0/0]
+2026-11-19 02:33:16.705 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-19 02:33:16.706 - _ServiceRegistry - INFO - Registered: Worker ('worker_01e9b8f4') [0/0]
+2026-11-19 02:33:16.706 - system_controller - INFO - Registered Worker (id: 'worker_01e9b8f4')
+2026-11-19 02:33:16.706 - _ServiceRegistry - INFO - Registered: Worker ('worker_c1b3ec61') [0/0]
+2026-11-19 02:33:16.706 - system_controller - INFO - Registered Worker (id: 'worker_c1b3ec61')
+2026-11-19 02:33:16.707 - _ServiceRegistry - INFO - Registered: Worker ('worker_63476ab7') [0/0]
+2026-11-19 02:33:16.707 - system_controller - INFO - Registered Worker (id: 'worker_63476ab7')
+2026-11-19 02:33:16.709 - _ServiceRegistry - INFO - Registered: Worker ('worker_fbe85a9c') [0/0]
+2026-11-19 02:33:16.709 - system_controller - INFO - Registered Worker (id: 'worker_fbe85a9c')
+2026-11-19 02:33:16.709 - system_controller - INFO - Registered Worker (id: 'worker_fbe85a9c')
+2026-11-19 02:33:16.710 - _ServiceRegistry - INFO - Registered: Worker ('worker_acf20a21') [0/0]
+2026-11-19 02:33:16.710 - system_controller - INFO - Registered Worker (id: 'worker_acf20a21')
+2026-11-19 02:33:16.710 - system_controller - INFO - Registered Worker (id: 'worker_acf20a21')
+2026-11-19 02:33:16.735 - system_controller - INFO - Registered Worker (id: 'worker_adb0acb6')
+2026-11-19 02:33:16.735 - system_controller - INFO - Registered Worker (id: 'worker_c1b3ec61')
+2026-11-19 02:33:16.741 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-11-19 02:33:16.804 - _ServiceRegistry - INFO - Registered: Worker ('worker_423f6960') [0/0]
+2026-11-19 02:33:16.804 - system_controller - INFO - Registered Worker (id: 'worker_423f6960')
+2026-11-19 02:33:16.831 - _ServiceRegistry - INFO - Registered: Worker ('worker_a4b6b616') [0/0]
+2026-11-19 02:33:16.831 - system_controller - INFO - Registered Worker (id: 'worker_a4b6b616')
+2026-11-19 02:33:16.832 - _ServiceRegistry - INFO - Registered: Worker ('worker_7a03d13b') [0/0]
+2026-11-19 02:33:16.832 - system_controller - INFO - Registered Worker (id: 'worker_7a03d13b')
+2026-11-19 02:33:16.833 - system_controller - INFO - Registered Worker (id: 'worker_01e9b8f4')
+2026-11-19 02:33:16.833 - system_controller - INFO - Registered Worker (id: 'worker_63476ab7')
+2026-11-19 02:33:16.833 - _ServiceRegistry - INFO - Registered: Worker ('worker_ab154248') [0/0]
+2026-11-19 02:33:16.833 - system_controller - INFO - Registered Worker (id: 'worker_ab154248')
+2026-11-19 02:33:16.834 - _ServiceRegistry - INFO - Registered: Worker ('worker_7e96b2b3') [0/0]
+2026-11-19 02:33:16.834 - system_controller - INFO - Registered Worker (id: 'worker_7e96b2b3')
+2026-11-19 02:33:16.834 - _ServiceRegistry - INFO - Registered: Worker ('worker_adaa9751') [0/0]
+2026-11-19 02:33:16.835 - system_controller - INFO - Registered Worker (id: 'worker_adaa9751')
+2026-11-19 02:33:16.835 - _ServiceRegistry - INFO - Registered: Worker ('worker_24127663') [0/0]
+2026-11-19 02:33:16.835 - system_controller - INFO - Registered Worker (id: 'worker_24127663')
+2026-11-19 02:33:16.836 - _ServiceRegistry - INFO - Registered: Worker ('worker_cb7680d7') [0/0]
+2026-11-19 02:33:16.836 - system_controller - INFO - Registered Worker (id: 'worker_cb7680d7')
+2026-11-19 02:33:16.836 - _ServiceRegistry - INFO - Registered: Worker ('worker_648f4826') [0/0]
+2026-11-19 02:33:16.836 - system_controller - INFO - Registered Worker (id: 'worker_648f4826')
+2026-11-19 02:33:16.836 - _ServiceRegistry - INFO - Registered: Worker ('worker_2017996c') [0/0]
+2026-11-19 02:33:16.837 - system_controller - INFO - Registered Worker (id: 'worker_2017996c')
+2026-11-19 02:33:16.837 - _ServiceRegistry - INFO - Registered: Worker ('worker_c7107839') [0/0]
+2026-11-19 02:33:16.837 - system_controller - INFO - Registered Worker (id: 'worker_c7107839')
+2026-11-19 02:33:16.837 - _ServiceRegistry - INFO - Registered: Worker ('worker_f22d4350') [0/0]
+2026-11-19 02:33:16.837 - system_controller - INFO - Registered Worker (id: 'worker_f22d4350')
+2026-11-19 02:33:16.837 - _ServiceRegistry - INFO - Registered: Worker ('worker_4b97a71f') [0/0]
+2026-11-19 02:33:16.838 - system_controller - INFO - Registered Worker (id: 'worker_4b97a71f')
+2026-11-19 02:33:16.838 - _ServiceRegistry - INFO - Registered: Worker ('worker_045d9a89') [0/0]
+2026-11-19 02:33:16.838 - system_controller - INFO - Registered Worker (id: 'worker_045d9a89')
+2026-11-19 02:33:16.841 - system_controller - INFO - Registered Worker (id: 'worker_7a03d13b')
+2026-11-19 02:33:16.843 - system_controller - INFO - Registered Worker (id: 'worker_7e96b2b3')
+2026-11-19 02:33:16.863 - _ServiceRegistry - INFO - Registered: Worker ('worker_bd739f65') [0/0]
+2026-11-19 02:33:16.863 - system_controller - INFO - Registered Worker (id: 'worker_bd739f65')
+2026-11-19 02:33:16.864 - system_controller - INFO - Registered Worker (id: 'worker_bd739f65')
+2026-11-19 02:33:16.865 - _ServiceRegistry - INFO - Registered: Worker ('worker_24be272c') [0/0]
+2026-11-19 02:33:16.865 - system_controller - INFO - Registered Worker (id: 'worker_24be272c')
+2026-11-19 02:33:16.865 - system_controller - INFO - Registered Worker (id: 'worker_24be272c')
+2026-11-19 02:33:16.871 - _ServiceRegistry - INFO - Registered: Worker ('worker_763edaa0') [0/0]
+2026-11-19 02:33:16.871 - system_controller - INFO - Registered Worker (id: 'worker_763edaa0')
+2026-11-19 02:33:16.871 - system_controller - INFO - Registered Worker (id: 'worker_763edaa0')
+2026-11-19 02:33:16.872 - system_controller - INFO - Registered Worker (id: 'worker_a4b6b616')
+2026-11-19 02:33:16.874 - system_controller - INFO - Registered Worker (id: 'worker_423f6960')
+2026-11-19 02:33:16.874 - _ServiceRegistry - INFO - Registered: Worker ('worker_e24ff914') [0/0]
+2026-11-19 02:33:16.874 - system_controller - INFO - Registered Worker (id: 'worker_e24ff914')
+2026-11-19 02:33:16.874 - system_controller - INFO - Registered Worker (id: 'worker_e24ff914')
+2026-11-19 02:33:16.903 - _ServiceRegistry - INFO - Registered: Worker ('worker_cf58e39b') [0/0]
+2026-11-19 02:33:16.904 - system_controller - INFO - Registered Worker (id: 'worker_cf58e39b')
+2026-11-19 02:33:16.904 - _ServiceRegistry - INFO - Registered: Worker ('worker_12ffeeb2') [0/0]
+2026-11-19 02:33:16.904 - system_controller - INFO - Registered Worker (id: 'worker_12ffeeb2')
+2026-11-19 02:33:16.906 - system_controller - INFO - Registered Worker (id: 'worker_ab154248')
+2026-11-19 02:33:16.906 - system_controller - INFO - Registered Worker (id: 'worker_adaa9751')
+2026-11-19 02:33:16.906 - system_controller - INFO - Registered Worker (id: 'worker_24127663')
+2026-11-19 02:33:16.907 - system_controller - INFO - Registered Worker (id: 'worker_648f4826')
+2026-11-19 02:33:16.911 - _ServiceRegistry - INFO - Registered: Worker ('worker_afb4f6a1') [0/0]
+2026-11-19 02:33:16.912 - system_controller - INFO - Registered Worker (id: 'worker_afb4f6a1')
+2026-11-19 02:33:16.912 - system_controller - INFO - Registered Worker (id: 'worker_afb4f6a1')
+2026-11-19 02:33:16.914 - system_controller - INFO - Registered Worker (id: 'worker_cb7680d7')
+2026-11-19 02:33:16.915 - _ServiceRegistry - INFO - Registered: Worker ('worker_70bf5b97') [0/0]
+2026-11-19 02:33:16.915 - system_controller - INFO - Registered Worker (id: 'worker_70bf5b97')
+2026-11-19 02:33:16.915 - system_controller - INFO - Registered Worker (id: 'worker_70bf5b97')
+2026-11-19 02:33:16.919 - system_controller - INFO - Registered Worker (id: 'worker_2017996c')
+2026-11-19 02:33:16.919 - _ServiceRegistry - INFO - Registered: Worker ('worker_486da256') [0/0]
+2026-11-19 02:33:16.919 - system_controller - INFO - Registered Worker (id: 'worker_486da256')
+2026-11-19 02:33:16.920 - system_controller - INFO - Registered Worker (id: 'worker_486da256')
+2026-11-19 02:33:16.920 - system_controller - INFO - Registered Worker (id: 'worker_f22d4350')
+2026-11-19 02:33:16.921 - system_controller - INFO - Registered Worker (id: 'worker_c7107839')
+2026-11-19 02:33:16.924 - system_controller - INFO - Registered Worker (id: 'worker_4b97a71f')
+2026-11-19 02:33:16.927 - system_controller - INFO - Registered Worker (id: 'worker_045d9a89')
+2026-11-19 02:33:16.931 - _ServiceRegistry - INFO - Registered: Worker ('worker_6c4f759b') [0/0]
+2026-11-19 02:33:16.931 - system_controller - INFO - Registered Worker (id: 'worker_6c4f759b')
+2026-11-19 02:33:16.931 - system_controller - INFO - Registered Worker (id: 'worker_6c4f759b')
+2026-11-19 02:33:16.967 - _ServiceRegistry - INFO - Registered: Worker ('worker_705a3d1d') [0/0]
+2026-11-19 02:33:16.967 - system_controller - INFO - Registered Worker (id: 'worker_705a3d1d')
+2026-11-19 02:33:16.967 - system_controller - INFO - Registered Worker (id: 'worker_705a3d1d')
+2026-11-19 02:33:16.981 - system_controller - INFO - Registered Worker (id: 'worker_cf58e39b')
+2026-11-19 02:33:16.985 - _ServiceRegistry - INFO - Registered: Worker ('worker_cdb0ac46') [0/0]
+2026-11-19 02:33:16.985 - system_controller - INFO - Registered Worker (id: 'worker_cdb0ac46')
+2026-11-19 02:33:16.985 - system_controller - INFO - Registered Worker (id: 'worker_cdb0ac46')
+2026-11-19 02:33:16.999 - system_controller - INFO - Registered Worker (id: 'worker_12ffeeb2')
+2026-11-19 02:33:17.073 - system_controller - INFO - System state: initializing -> configuring
+2026-11-19 02:33:17.073 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-11-19 02:33:17.073 - system_controller - INFO - Configuring all services to start profiling
+2026-11-19 02:33:17.075 - InferenceResultParser_e477b41c - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_7a8a407c - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_609670b1 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_8e3703c2 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_278bb5ef - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_793ad811 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - InferenceResultParser_aad5d445 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.075 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-11-19 02:33:17.075 - InferenceResultParser_7edd1584 - INFO - Configuring tokenizers for inference result parser (resolve_alias: True)
+2026-11-19 02:33:17.088 - server_metrics_manager - INFO - Server Metrics: Capturing baseline metrics...
+2026-11-19 02:33:17.096 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9400/metrics is not reachable
+2026-11-19 02:33:17.097 - gpu_telemetry_manager - WARNING - GPU Telemetry: http://localhost:9401/metrics is not reachable
+2026-11-19 02:33:17.098 - system_controller - INFO - DCGM telemetry skipped: no telemetry sources reachable
+2026-11-19 02:33:17.128 - http://localhost:8000/metrics - INFO - Skipping unsupported summary metric: http_request_size_bytes
+2026-11-19 02:33:17.128 - http://localhost:8000/metrics - INFO - Skipping unsupported summary metric: http_response_size_bytes
+2026-11-19 02:33:17.130 - system_controller - INFO - Server metrics enabled - 1/1 endpoint(s) reachable.
+2026-11-19 02:33:17.313 - dataset_manager - INFO - Memory-mapped dataset cache HIT (key=8668e509d391606029a59398b09926bf); skipping tokenizer + composer.
+2026-11-19 02:33:17.313 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file dataset.dat via hardlink in 0.000s (0.00 GiB)
+2026-11-19 02:33:17.314 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache file index.dat via hardlink in 0.000s (0.00 GiB)
+2026-11-19 02:33:17.314 - aiperf.dataset.mmap_cache - INFO - Restored mmap cache files in 0.001s via dataset=hardlink index=hardlink (dataset=0.00 GiB, index=0.00 GiB)
+2026-11-19 02:33:17.321 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 640, unique turn count: 640
+2026-11-19 02:33:17.354 - PhaseOrchestrator_5400028a - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-11-19 02:33:17.520 - dataset_manager - INFO - Dataset client initialized and freed 0 conversations from memory
+2026-11-19 02:33:19.135 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.206 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:19.225 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.232 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.266 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:19.325 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.445 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.480 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:19.505 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.506 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.774 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:19.800 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:19.824 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:20.046 - InferenceResultParser_8e3703c2 - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 2.97 seconds
+2026-11-19 02:33:20.205 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:20.207 - InferenceResultParser_7a8a407c - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 3.13 seconds
+2026-11-19 02:33:20.245 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:20.247 - InferenceResultParser_e477b41c - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 3.17 seconds
+2026-11-19 02:33:20.554 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:20.556 - InferenceResultParser_aad5d445 - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 3.48 seconds
+2026-11-19 02:33:24.894 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:24.932 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:24.960 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:25.966 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:25.968 - InferenceResultParser_609670b1 - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 8.89 seconds
+2026-11-19 02:33:29.198 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:29.235 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:29.259 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:29.819 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:29.821 - InferenceResultParser_793ad811 - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 12.74 seconds
+2026-11-19 02:33:34.182 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:34.221 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:34.250 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:34.951 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:34.953 - InferenceResultParser_7edd1584 - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 17.88 seconds
+2026-11-19 02:33:39.239 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main "HTTP/1.1 200 OK"
+2026-11-19 02:33:39.752 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-19 02:33:39.816 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-19 02:33:40.309 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-11-19 02:33:40.311 - InferenceResultParser_278bb5ef - INFO - Initialized tokenizers: {'Qwen/Qwen3-8B': {'class': 'Qwen2Tokenizer', 'name_or_path': 'Qwen/Qwen3-8B'}} in 23.23 seconds
+2026-11-19 02:33:40.311 - system_controller - INFO - All services configured in 23.24 seconds
+2026-11-19 02:33:40.312 - system_controller - INFO - System state: configuring -> ready
+2026-11-19 02:33:40.312 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-11-19 02:33:40.313 - server_metrics_manager - INFO - Server Metrics: Started 1 collector(s) successfully
+2026-11-19 02:33:40.316 - system_controller - INFO - All services started profiling successfully
+2026-11-19 02:33:40.316 - system_controller - INFO - System state: ready -> profiling
+2026-11-19 02:33:40.316 - system_controller - INFO - AIPerf System is PROFILING
+2026-11-19 02:33:40.316 - system_controller - INFO - Waiting for result domains: profile, server_metrics
+2026-11-19 02:33:40.317 - RateTiming - INFO - Creating interval generator: pattern=constant, rate=2.0, smoothness=None
+2026-11-19 02:33:40.317 - PhaseRunner - NOTICE - Phase warmup (warmup) started | phase_index=0 | target: 40 requests
+2026-11-19 02:33:40.318 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-11-19 02:33:40.318 - records_manager - INFO - Credit phase start: warmup
+2026-11-19 02:33:48.987 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 104 tokens (requested 512, diff -79.7%)
+2026-11-19 02:33:48.989 - records_manager - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-11-19 02:33:48.989 - MetricsAccumulator_70b362d9 - WARNING - Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default).
+2026-11-19 02:33:49.382 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 99 tokens (requested 512, diff -80.7%)
+2026-11-19 02:33:52.660 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 101 tokens (requested 512, diff -80.3%)
+2026-11-19 02:33:56.874 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 320 tokens (requested 512, diff -37.5%)
+2026-11-19 02:33:58.327 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 450 tokens (requested 512, diff -12.1%)
+2026-11-19 02:34:02.224 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 65 tokens (requested 512, diff -87.3%)
+2026-11-19 02:34:03.278 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 512, diff -79.1%)
+2026-11-19 02:34:04.452 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 184 tokens (requested 512, diff -64.1%)
+2026-11-19 02:34:05.560 - MultiProcessServiceManager_ca4e78ee - WARNING - Optional service 'gpu_telemetry_manager' (gpu_telemetry_manager) missed heartbeats on 2 consecutive ticks; dropping it and continuing the benchmark without it.
+2026-11-19 02:34:05.617 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 512, diff -76.6%)
+2026-11-19 02:34:10.323 - PhaseRunner - INFO - Phase warmup progress | returned=15/40 | sent=23 | in_flight=8 | errors=0 | elapsed=30.0s
+2026-11-19 02:34:15.820 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 389 tokens (requested 512, diff -24.0%)
+2026-11-19 02:34:21.478 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 512, diff -79.1%)
+2026-11-19 02:34:31.532 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 421 tokens (requested 512, diff -17.8%)
+2026-11-19 02:34:38.802 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 465 tokens (requested 512, diff -9.2%)
+2026-11-19 02:34:38.819 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=40, completed=32, in_flight=8 | sessions: sent=40, completed=32
+2026-11-19 02:34:40.327 - PhaseRunner - INFO - Phase warmup progress | returned=32/40 | sent=40 | in_flight=8 | errors=0 | elapsed=60.0s
+2026-11-19 02:34:41.585 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 368 tokens (requested 512, diff -28.1%)
+2026-11-19 02:34:51.746 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=40, cancelled=0, errors=0 | sessions: completed=40, cancelled=0 | elapsed=71.43s
+2026-11-19 02:34:51.748 - RateTiming - INFO - Creating interval generator: pattern=constant, rate=2.0, smoothness=None
+2026-11-19 02:34:51.748 - server_metrics_manager - INFO - Server Metrics: Warmup complete, capturing final warmup metrics...
+2026-11-19 02:34:51.748 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=1 | profiling_index=0 | target: 640 requests
+2026-11-19 02:34:51.749 - RateTiming - INFO - Rate loop pacing via timerfd (kernel hrtimer)
+2026-11-19 02:34:51.749 - records_manager - INFO - Credit phase start: profiling
+2026-11-19 02:34:56.244 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 67 tokens (requested 512, diff -86.9%)
+2026-11-19 02:34:56.436 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 43 tokens (requested 512, diff -91.6%)
+2026-11-19 02:34:58.973 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 177 tokens (requested 512, diff -65.4%)
+2026-11-19 02:35:02.118 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 252 tokens (requested 512, diff -50.8%)
+2026-11-19 02:35:04.882 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 181 tokens (requested 512, diff -64.6%)
+2026-11-19 02:35:06.661 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 43 tokens (requested 512, diff -91.6%)
+2026-11-19 02:35:07.258 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 317 tokens (requested 512, diff -38.1%)
+2026-11-19 02:35:08.443 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 289 tokens (requested 512, diff -43.6%)
+2026-11-19 02:35:12.581 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 217 tokens (requested 512, diff -57.6%)
+2026-11-19 02:35:15.282 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 412 tokens (requested 512, diff -19.5%)
+2026-11-19 02:35:15.931 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 442 tokens (requested 512, diff -13.7%)
+2026-11-19 02:35:17.021 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 262 tokens (requested 512, diff -48.8%)
+2026-11-19 02:35:18.490 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 353 tokens (requested 512, diff -31.1%)
+2026-11-19 02:35:26.141 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 130 tokens (requested 512, diff -74.6%)
+2026-11-19 02:35:26.470 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 104 tokens (requested 512, diff -79.7%)
+2026-11-19 02:35:27.935 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 369 tokens (requested 512, diff -27.9%)
+2026-11-19 02:35:29.337 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 164 tokens (requested 512, diff -68.0%)
+2026-11-19 02:35:29.567 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 450 tokens (requested 512, diff -12.1%)
+2026-11-19 02:35:30.961 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 141 tokens (requested 512, diff -72.5%)
+2026-11-19 02:35:31.870 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 423 tokens (requested 512, diff -17.4%)
+2026-11-19 02:35:32.058 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 512, diff -76.6%)
+2026-11-19 02:35:33.855 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 116 tokens (requested 512, diff -77.3%)
+2026-11-19 02:35:35.486 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 97 tokens (requested 512, diff -81.1%)
+2026-11-19 02:35:46.634 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 424 tokens (requested 512, diff -17.2%)
+2026-11-19 02:35:47.593 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 149 tokens (requested 512, diff -70.9%)
+2026-11-19 02:35:48.299 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 467 tokens (requested 512, diff -8.8%)
+2026-11-19 02:35:50.997 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 18 tokens (requested 512, diff -96.5%)
+2026-11-19 02:35:56.139 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 267 tokens (requested 512, diff -47.9%)
+2026-11-19 02:36:02.482 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 370 tokens (requested 512, diff -27.7%)
+2026-11-19 02:36:06.535 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 268 tokens (requested 512, diff -47.7%)
+2026-11-19 02:36:10.284 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 100 tokens (requested 512, diff -80.5%)
+2026-11-19 02:36:12.849 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 67 tokens (requested 512, diff -86.9%)
+2026-11-19 02:36:13.331 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 201 tokens (requested 512, diff -60.7%)
+2026-11-19 02:36:19.889 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 108 tokens (requested 512, diff -78.9%)
+2026-11-19 02:36:23.134 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 263 tokens (requested 512, diff -48.6%)
+2026-11-19 02:36:24.246 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 243 tokens (requested 512, diff -52.5%)
+2026-11-19 02:36:26.425 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 2 tokens (requested 512, diff -99.6%)
+2026-11-19 02:36:28.334 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 246 tokens (requested 512, diff -52.0%)
+2026-11-19 02:36:28.888 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 74 tokens (requested 512, diff -85.5%)
+2026-11-19 02:36:29.069 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 444 tokens (requested 512, diff -13.3%)
+2026-11-19 02:36:30.530 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 411 tokens (requested 512, diff -19.7%)
+2026-11-19 02:36:32.099 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 28 tokens (requested 512, diff -94.5%)
+2026-11-19 02:36:33.884 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 64 tokens (requested 512, diff -87.5%)
+2026-11-19 02:36:34.360 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 164 tokens (requested 512, diff -68.0%)
+2026-11-19 02:36:34.828 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 58 tokens (requested 512, diff -88.7%)
+2026-11-19 02:36:36.693 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 219 tokens (requested 512, diff -57.2%)
+2026-11-19 02:36:41.615 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 120 tokens (requested 512, diff -76.6%)
+2026-11-19 02:36:46.426 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 52 tokens (requested 512, diff -89.8%)
+2026-11-19 02:36:47.486 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 208 tokens (requested 512, diff -59.4%)
+2026-11-19 02:36:50.748 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 63 tokens (requested 512, diff -87.7%)
+2026-11-19 02:36:55.239 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 262 tokens (requested 512, diff -48.8%)
+2026-11-19 02:36:55.501 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 392 tokens (requested 512, diff -23.4%)
+2026-11-19 02:36:57.562 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 448 tokens (requested 512, diff -12.5%)
+2026-11-19 02:36:57.974 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 301 tokens (requested 512, diff -41.2%)
+2026-11-19 02:37:00.837 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 219 tokens (requested 512, diff -57.2%)
+2026-11-19 02:37:09.322 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 190 tokens (requested 512, diff -62.9%)
+2026-11-19 02:37:13.944 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 80 tokens (requested 512, diff -84.4%)
+2026-11-19 02:37:16.916 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 227 tokens (requested 512, diff -55.7%)
+2026-11-19 02:37:18.104 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 282 tokens (requested 512, diff -44.9%)
+2026-11-19 02:37:21.064 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 336 tokens (requested 512, diff -34.4%)
+2026-11-19 02:37:22.610 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 59 tokens (requested 512, diff -88.5%)
+2026-11-19 02:37:30.789 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 172 tokens (requested 512, diff -66.4%)
+2026-11-19 02:37:31.387 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 276 tokens (requested 512, diff -46.1%)
+2026-11-19 02:37:35.856 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 485 tokens (requested 512, diff -5.3%)
+2026-11-19 02:37:37.125 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 310 tokens (requested 512, diff -39.5%)
+2026-11-19 02:37:39.379 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 172 tokens (requested 512, diff -66.4%)
+2026-11-19 02:37:43.154 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 184 tokens (requested 512, diff -64.1%)
+2026-11-19 02:37:50.253 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 415 tokens (requested 512, diff -18.9%)
+2026-11-19 02:37:51.905 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 116 tokens (requested 512, diff -77.3%)
+2026-11-19 02:37:58.932 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 157 tokens (requested 512, diff -69.3%)
+2026-11-19 02:38:01.289 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 233 tokens (requested 512, diff -54.5%)
+2026-11-19 02:38:07.225 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 415 tokens (requested 512, diff -18.9%)
+2026-11-19 02:38:08.683 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 459 tokens (requested 512, diff -10.4%)
+2026-11-19 02:38:15.013 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 453 tokens (requested 512, diff -11.5%)
+2026-11-19 02:38:16.565 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 57 tokens (requested 512, diff -88.9%)
+2026-11-19 02:38:19.565 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 406 tokens (requested 512, diff -20.7%)
+2026-11-19 02:38:22.234 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 101 tokens (requested 512, diff -80.3%)
+2026-11-19 02:38:23.136 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 72 tokens (requested 512, diff -85.9%)
+2026-11-19 02:38:24.813 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 110 tokens (requested 512, diff -78.5%)
+2026-11-19 02:38:36.823 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 481 tokens (requested 512, diff -6.1%)
+2026-11-19 02:38:38.430 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 41 tokens (requested 512, diff -92.0%)
+2026-11-19 02:38:38.433 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 418 tokens (requested 512, diff -18.4%)
+2026-11-19 02:38:41.548 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 179 tokens (requested 512, diff -65.0%)
+2026-11-19 02:38:42.514 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 34 tokens (requested 512, diff -93.4%)
+2026-11-19 02:38:43.298 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 63 tokens (requested 512, diff -87.7%)
+2026-11-19 02:38:48.653 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 131 tokens (requested 512, diff -74.4%)
+2026-11-19 02:38:50.589 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 139 tokens (requested 512, diff -72.9%)
+2026-11-19 02:38:52.482 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 432 tokens (requested 512, diff -15.6%)
+2026-11-19 02:38:54.497 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 159 tokens (requested 512, diff -68.9%)
+2026-11-19 02:38:59.168 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 124 tokens (requested 512, diff -75.8%)
+2026-11-19 02:38:59.910 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 389 tokens (requested 512, diff -24.0%)
+2026-11-19 02:39:01.779 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 49 tokens (requested 512, diff -90.4%)
+2026-11-19 02:39:02.853 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 273 tokens (requested 512, diff -46.7%)
+2026-11-19 02:39:03.112 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 485 tokens (requested 512, diff -5.3%)
+2026-11-19 02:39:03.385 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 249 tokens (requested 512, diff -51.4%)
+2026-11-19 02:39:03.901 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 273 tokens (requested 512, diff -46.7%)
+2026-11-19 02:39:04.867 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 75 tokens (requested 512, diff -85.4%)
+2026-11-19 02:39:05.322 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 360 tokens (requested 512, diff -29.7%)
+2026-11-19 02:39:06.744 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 48 tokens (requested 512, diff -90.6%)
+2026-11-19 02:39:07.073 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 465 tokens (requested 512, diff -9.2%)
+2026-11-19 02:39:07.074 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 408 tokens (requested 512, diff -20.3%)
+2026-11-19 02:39:07.888 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 286 tokens (requested 512, diff -44.1%)
+2026-11-19 02:39:11.788 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 314 tokens (requested 512, diff -38.7%)
+2026-11-19 02:39:13.881 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 391 tokens (requested 512, diff -23.6%)
+2026-11-19 02:39:15.564 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 163 tokens (requested 512, diff -68.2%)
+2026-11-19 02:39:17.466 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 46 tokens (requested 512, diff -91.0%)
+2026-11-19 02:39:18.683 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 258 tokens (requested 512, diff -49.6%)
+2026-11-19 02:39:26.726 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 139 tokens (requested 512, diff -72.9%)
+2026-11-19 02:39:28.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:28.593 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 356 tokens (requested 512, diff -30.5%)
+2026-11-19 02:39:29.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:31.276 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 41 tokens (requested 512, diff -92.0%)
+2026-11-19 02:39:33.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:34.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:34.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:36.536 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 242 tokens (requested 512, diff -52.7%)
+2026-11-19 02:39:37.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:38.079 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 126 tokens (requested 512, diff -75.4%)
+2026-11-19 02:39:38.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:39.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:39.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:40.039 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 330 tokens (requested 512, diff -35.5%)
+2026-11-19 02:39:40.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:40.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:41.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:41.659 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 79 tokens (requested 512, diff -84.6%)
+2026-11-19 02:39:41.960 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 200 tokens (requested 512, diff -60.9%)
+2026-11-19 02:39:42.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:43.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:43.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:46.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:47.013 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 51 tokens (requested 512, diff -90.0%)
+2026-11-19 02:39:47.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:47.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:47.532 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 125 tokens (requested 512, diff -75.6%)
+2026-11-19 02:39:48.003 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 135 tokens (requested 512, diff -73.6%)
+2026-11-19 02:39:48.154 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 189 tokens (requested 512, diff -63.1%)
+2026-11-19 02:39:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:49.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:50.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:51.129 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 64 tokens (requested 512, diff -87.5%)
+2026-11-19 02:39:51.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:51.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:52.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:53.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:53.947 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 199 tokens (requested 512, diff -61.1%)
+2026-11-19 02:39:54.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:54.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:55.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:56.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:57.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:58.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:58.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:59.067 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 76 tokens (requested 512, diff -85.2%)
+2026-11-19 02:39:59.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:39:59.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:00.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:01.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:01.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:02.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:03.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:03.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:04.065 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 78 tokens (requested 512, diff -84.8%)
+2026-11-19 02:40:04.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:04.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:04.338 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 19 tokens (requested 512, diff -96.3%)
+2026-11-19 02:40:05.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:05.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:06.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:07.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:07.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:08.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:08.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:09.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:10.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:10.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:11.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:11.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:11.749 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=640, completed=401, in_flight=239 | sessions: sent=640, completed=401
+2026-11-19 02:40:11.750 - records_manager - INFO - Sent 640 requests. Waiting for all to complete...
+2026-11-19 02:40:12.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:12.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:13.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:13.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:14.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:14.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:15.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:15.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:16.254 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 252 tokens (requested 512, diff -50.8%)
+2026-11-19 02:40:16.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:16.576 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 34 tokens (requested 512, diff -93.4%)
+2026-11-19 02:40:17.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:18.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:18.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:18.686 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 210 tokens (requested 512, diff -59.0%)
+2026-11-19 02:40:19.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:19.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:20.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:21.263 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 84 tokens (requested 512, diff -83.6%)
+2026-11-19 02:40:21.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:21.612 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 274 tokens (requested 512, diff -46.5%)
+2026-11-19 02:40:21.613 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 164 tokens (requested 512, diff -68.0%)
+2026-11-19 02:40:22.174 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 14 tokens (requested 512, diff -97.3%)
+2026-11-19 02:40:22.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:22.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:23.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:23.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:23.336 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 123 tokens (requested 512, diff -76.0%)
+2026-11-19 02:40:24.168 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 29 tokens (requested 512, diff -94.3%)
+2026-11-19 02:40:24.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:24.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:25.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:25.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:25.917 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 36 tokens (requested 512, diff -93.0%)
+2026-11-19 02:40:26.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:27.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:27.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:28.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:28.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:28.989 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 172 tokens (requested 512, diff -66.4%)
+2026-11-19 02:40:29.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:29.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:31.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:31.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:32.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:33.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:33.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:34.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:35.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:36.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:36.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:37.120 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 234 tokens (requested 512, diff -54.3%)
+2026-11-19 02:40:37.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:38.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:38.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:39.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:40.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:41.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:42.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:42.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:43.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:43.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:43.347 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 213 tokens (requested 512, diff -58.4%)
+2026-11-19 02:40:44.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:44.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:46.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:46.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:47.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:47.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:47.556 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 269 tokens (requested 512, diff -47.5%)
+2026-11-19 02:40:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:48.565 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 82 tokens (requested 512, diff -84.0%)
+2026-11-19 02:40:49.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:49.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:50.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:50.965 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 96 tokens (requested 512, diff -81.2%)
+2026-11-19 02:40:51.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:51.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:52.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:53.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:53.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:53.844 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 290 tokens (requested 512, diff -43.4%)
+2026-11-19 02:40:54.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:54.543 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 364 tokens (requested 512, diff -28.9%)
+2026-11-19 02:40:54.798 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 24 tokens (requested 512, diff -95.3%)
+2026-11-19 02:40:55.233 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 325 tokens (requested 512, diff -36.5%)
+2026-11-19 02:40:55.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:56.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:56.960 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 344 tokens (requested 512, diff -32.8%)
+2026-11-19 02:40:57.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:57.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:58.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:58.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:40:58.381 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 116 tokens (requested 512, diff -77.3%)
+2026-11-19 02:40:59.586 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 183 tokens (requested 512, diff -64.3%)
+2026-11-19 02:41:00.039 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 46 tokens (requested 512, diff -91.0%)
+2026-11-19 02:41:00.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:00.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:00.753 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 208 tokens (requested 512, diff -59.4%)
+2026-11-19 02:41:01.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:01.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:02.054 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 131 tokens (requested 512, diff -74.4%)
+2026-11-19 02:41:02.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:02.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:03.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:04.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:04.394 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 140 tokens (requested 512, diff -72.7%)
+2026-11-19 02:41:05.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:05.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:06.087 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 99 tokens (requested 512, diff -80.7%)
+2026-11-19 02:41:06.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:07.091 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 168 tokens (requested 512, diff -67.2%)
+2026-11-19 02:41:07.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:07.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:08.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:08.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:09.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:10.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:10.648 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 64 tokens (requested 512, diff -87.5%)
+2026-11-19 02:41:10.784 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 128 tokens (requested 512, diff -75.0%)
+2026-11-19 02:41:11.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:12.236 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 52 tokens (requested 512, diff -89.8%)
+2026-11-19 02:41:12.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:12.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:14.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:14.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:15.268 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 264 tokens (requested 512, diff -48.4%)
+2026-11-19 02:41:15.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:16.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:16.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:17.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:17.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:18.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:20.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:20.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:21.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:21.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:22.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:22.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:23.163 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 36 tokens (requested 512, diff -93.0%)
+2026-11-19 02:41:23.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:24.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:24.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:24.947 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 220 tokens (requested 512, diff -57.0%)
+2026-11-19 02:41:25.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:26.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:26.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:27.058 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 95 tokens (requested 512, diff -81.4%)
+2026-11-19 02:41:27.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:27.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:28.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:28.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:28.315 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 79 tokens (requested 512, diff -84.6%)
+2026-11-19 02:41:29.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:29.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:30.290 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 366 tokens (requested 512, diff -28.5%)
+2026-11-19 02:41:30.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:30.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:31.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:31.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:33.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:33.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:34.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:34.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:34.940 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 214 tokens (requested 512, diff -58.2%)
+2026-11-19 02:41:35.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:35.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:36.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:36.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:37.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:37.861 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 114 tokens (requested 512, diff -77.7%)
+2026-11-19 02:41:38.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:38.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:40.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:40.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:41.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:41.723 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 188 tokens (requested 512, diff -63.3%)
+2026-11-19 02:41:42.210 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 104 tokens (requested 512, diff -79.7%)
+2026-11-19 02:41:42.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:42.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:43.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:43.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:44.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:44.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:44.661 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 99 tokens (requested 512, diff -80.7%)
+2026-11-19 02:41:45.130 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 280 tokens (requested 512, diff -45.3%)
+2026-11-19 02:41:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:45.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:45.938 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 66 tokens (requested 512, diff -87.1%)
+2026-11-19 02:41:46.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:47.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:48.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:49.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:49.434 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 65 tokens (requested 512, diff -87.3%)
+2026-11-19 02:41:50.172 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 206 tokens (requested 512, diff -59.8%)
+2026-11-19 02:41:50.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:50.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:51.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:51.897 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 121 tokens (requested 512, diff -76.4%)
+2026-11-19 02:41:52.255 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 512, diff -79.1%)
+2026-11-19 02:41:52.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:52.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:53.278 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 184 tokens (requested 512, diff -64.1%)
+2026-11-19 02:41:53.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:53.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:54.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:54.423 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 107 tokens (requested 512, diff -79.1%)
+2026-11-19 02:41:55.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:56.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:56.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:57.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:41:58.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:00.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:01.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:01.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:02.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:02.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:03.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:03.388 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 314 tokens (requested 512, diff -38.7%)
+2026-11-19 02:42:04.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:04.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:05.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:06.115 - aiperf.metrics.types.osl_mismatch_metrics - WARNING - OSL mismatch: got 428 tokens (requested 512, diff -16.4%)
+2026-11-19 02:42:06.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:07.304 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:08.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:10.303 - AioHttpClient - ERROR - Error in aiohttp request: TimeoutError()
+2026-11-19 02:42:10.306 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=640, cancelled=0, errors=235 | sessions: completed=640, cancelled=0 | elapsed=438.56s
+2026-11-19 02:42:10.307 - PhaseOrchestrator_5400028a - NOTICE - All credits completed
+2026-11-19 02:42:10.308 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=1, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1795055691748542431, sent_end_ns=1795056011748938110, requests_end_ns=1795056130306131891, baseline_start_ns=1795055691748528004, baseline_end_ns=1795056130306194649, total_expected_requests=640, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=640, final_requests_cancelled=0, final_request_errors=235, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=False, grace_period_timeout_triggered=False, was_cancelled=False, records_end_ns=None, success_records=405, error_records=234)
+2026-11-19 02:42:10.308 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 639 of 640 records processed)...
+2026-11-19 02:42:10.309 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-11-19 02:42:10.309 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-11-19 02:42:10.309 - system_controller - INFO - System state: profiling -> processing
+2026-11-19 02:42:10.314 - records_manager - INFO - Processed 405 valid requests and 235 errors (640 total).
+2026-11-19 02:42:10.314 - records_manager - INFO - Received all records, processing now...
+2026-11-19 02:42:10.331 - server_metrics_manager - INFO - Waiting 2.0s for server metrics flush period...
+2026-11-19 02:42:12.306 - server_metrics_manager - INFO - Server Metrics: Profiling complete, capturing final metrics...
+2026-11-19 02:42:14.771 - system_controller - INFO - Waiting for result domains: profile
+2026-11-19 02:42:14.772 - records_manager - INFO - Processing records results...
+2026-11-19 02:42:14.970 - records_manager - INFO - _finalize_and_process_results completed
+2026-11-19 02:42:14.971 - system_controller - INFO - System state: processing -> stopping
+2026-11-19 02:42:14.971 - system_controller - INFO - All results received, initiating shutdown
+2026-11-19 02:42:14.971 - system_controller - INFO - System state: stopping -> shutdown
+2026-11-19 02:42:15.577 - ExporterManager - INFO - Exporting all records
+2026-11-19 02:42:15.736 - OutputsJsonExporter - INFO - Exported 640 records to /root/HomeWork6/results/task1/08_spec_draft_k3/profile/outputs.json
+2026-11-19 02:42:15.752 - ExporterManager - INFO - Exporting console data

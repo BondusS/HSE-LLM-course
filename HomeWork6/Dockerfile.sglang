@@ -1,0 +1,19 @@
+FROM lmsysorg/sglang:v0.5.19-cu129
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m venv /opt/benchmark \
+    && /opt/benchmark/bin/pip install --no-cache-dir aiperf==0.13.0
+
+ENV PATH="/opt/benchmark/bin:${PATH}" \
+    HF_HOME=/hf-cache \
+    HF_HUB_DISABLE_TELEMETRY=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /homework
+COPY benchmark.sh load_test.sh serve_sglang.sh ./
+COPY data ./data
+ENTRYPOINT []
+CMD ["bash"]

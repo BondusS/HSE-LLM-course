@@ -1,0 +1,17 @@
+role	config	rpm	status	profile_dir	note
+nospec	04_no_prefix_cache.sh	30	ok	results/task2/nospec/rpm30/profile	
+nospec	04_no_prefix_cache.sh	60	ok	results/task2/nospec/rpm60/profile	
+nospec	04_no_prefix_cache.sh	90	ok	results/task2/nospec/rpm90/profile	
+nospec	04_no_prefix_cache.sh	120	ok	results/task2/nospec/rpm120/profile	
+nospec	04_no_prefix_cache.sh	180	ok	results/task2/nospec/rpm180/profile	
+nospec	04_no_prefix_cache.sh	240	ok	results/task2/nospec/rpm240/profile	
+nospec	04_no_prefix_cache.sh	360	ok	results/task2/nospec/rpm360/profile	
+nospec	04_no_prefix_cache.sh	480	ok	results/task2/nospec/rpm480/profile	
+spec	06_spec_ngram.sh	30	ok	results/task2/spec/rpm30/profile	
+spec	06_spec_ngram.sh	60	ok	results/task2/spec/rpm60/profile	
+spec	06_spec_ngram.sh	90	ok	results/task2/spec/rpm90/profile	
+spec	06_spec_ngram.sh	120	ok	results/task2/spec/rpm120/profile	
+spec	06_spec_ngram.sh	180	ok	results/task2/spec/rpm180/profile	
+spec	06_spec_ngram.sh	240	ok	results/task2/spec/rpm240/profile	
+spec	06_spec_ngram.sh	360	ok	results/task2/spec/rpm360/profile	
+spec	06_spec_ngram.sh	480	ok	results/task2/spec/rpm480/profile	

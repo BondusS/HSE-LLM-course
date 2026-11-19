@@ -1,0 +1,5 @@
+results
+.hf-cache
+.git
+**/*.pyc
+**/__pycache__

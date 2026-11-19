@@ -1,0 +1,17 @@
+role,config,rpm,status,profile_dir,note,mean_latency,p90_latency,unit,error_rate,metric_name,speedup,p90_seconds,sla_pass
+nospec,04_no_prefix_cache.sh,30,ok,results/task2/nospec/rpm30/profile,,11316.510000,15051.980000,ms,0.000000,Request Latency (ms),1.000000,15.051980,fail
+nospec,04_no_prefix_cache.sh,60,ok,results/task2/nospec/rpm60/profile,,16040.330000,23387.140000,ms,0.000000,Request Latency (ms),1.000000,23.387140,fail
+nospec,04_no_prefix_cache.sh,90,ok,results/task2/nospec/rpm90/profile,,26353.070000,36929.860000,ms,0.000000,Request Latency (ms),1.000000,36.929860,fail
+nospec,04_no_prefix_cache.sh,120,ok,results/task2/nospec/rpm120/profile,,69233.130000,113107.710000,ms,0.000000,Request Latency (ms),1.000000,113.107710,fail
+nospec,04_no_prefix_cache.sh,180,ok,results/task2/nospec/rpm180/profile,,74702.750000,116716.070000,ms,0.576200,Request Latency (ms),1.000000,116.716070,fail
+nospec,04_no_prefix_cache.sh,240,ok,results/task2/nospec/rpm240/profile,,73810.030000,118434.960000,ms,0.739800,Request Latency (ms),1.000000,118.434960,fail
+nospec,04_no_prefix_cache.sh,360,ok,results/task2/nospec/rpm360/profile,,64542.820000,111276.620000,ms,0.877200,Request Latency (ms),1.000000,111.276620,fail
+nospec,04_no_prefix_cache.sh,480,ok,results/task2/nospec/rpm480/profile,,61839.740000,107149.850000,ms,0.917500,Request Latency (ms),1.000000,107.149850,fail
+spec,06_spec_ngram.sh,30,ok,results/task2/spec/rpm30/profile,,11018.400000,16336.540000,ms,0.000000,Request Latency (ms),1.027056,16.336540,fail
+spec,06_spec_ngram.sh,60,ok,results/task2/spec/rpm60/profile,,21573.570000,34920.150000,ms,0.000000,Request Latency (ms),0.743518,34.920150,fail
+spec,06_spec_ngram.sh,90,ok,results/task2/spec/rpm90/profile,,69293.800000,111631.270000,ms,0.086900,Request Latency (ms),0.380309,111.631270,fail
+spec,06_spec_ngram.sh,120,ok,results/task2/spec/rpm120/profile,,75904.020000,116163.180000,ms,0.476700,Request Latency (ms),0.912114,116.163180,fail
+spec,06_spec_ngram.sh,180,ok,results/task2/spec/rpm180/profile,,77656.660000,117662.710000,ms,0.720800,Request Latency (ms),0.961962,117.662710,fail
+spec,06_spec_ngram.sh,240,ok,results/task2/spec/rpm240/profile,,75811.190000,117808.150000,ms,0.825700,Request Latency (ms),0.973603,117.808150,fail
+spec,06_spec_ngram.sh,360,ok,results/task2/spec/rpm360/profile,,68958.380000,116398.740000,ms,0.910600,Request Latency (ms),0.935968,116.398740,fail
+spec,06_spec_ngram.sh,480,ok,results/task2/spec/rpm480/profile,,64662.640000,106164.700000,ms,0.942100,Request Latency (ms),0.956344,106.164700,fail

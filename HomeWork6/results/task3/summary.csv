@@ -1,0 +1,9 @@
+config,rpm,status,profile_dir,note,flags,mean_latency,p90_latency,unit,error_rate,metric_name,speedup,p90_seconds,sla_pass
+00_baseline.sh,120,ok,results/task3/rpm120/profile,,00_baseline.sh --no-enable-prefix-caching,53929.040000,88836.810000,ms,0.000000,Request Latency (ms),,88.836810,fail
+00_baseline.sh,180,ok,results/task3/rpm180/profile,,00_baseline.sh --no-enable-prefix-caching,82545.280000,114153.300000,ms,0.488300,Request Latency (ms),,114.153300,fail
+00_baseline.sh,240,ok,results/task3/rpm240/profile,,00_baseline.sh --no-enable-prefix-caching,84434.490000,114342.820000,ms,0.715800,Request Latency (ms),,114.342820,fail
+00_baseline.sh,30,ok,results/task3/rpm30/profile,,00_baseline.sh --no-enable-prefix-caching,11588.680000,15111.570000,ms,0.000000,Request Latency (ms),,15.111570,fail
+00_baseline.sh,360,ok,results/task3/rpm360/profile,,00_baseline.sh --no-enable-prefix-caching,74673.280000,96710.740000,ms,0.871000,Request Latency (ms),,96.710740,fail
+00_baseline.sh,480,ok,results/task3/rpm480/profile,,00_baseline.sh --no-enable-prefix-caching,75036.790000,93179.890000,ms,0.910800,Request Latency (ms),,93.179890,fail
+00_baseline.sh,60,ok,results/task3/rpm60/profile,,00_baseline.sh --no-enable-prefix-caching,16190.650000,23369.340000,ms,0.000000,Request Latency (ms),,23.369340,fail
+00_baseline.sh,720,ok,results/task3/rpm720/profile,,00_baseline.sh --no-enable-prefix-caching,78450.620000,100552.940000,ms,0.942800,Request Latency (ms),,100.552940,fail

@@ -1,0 +1,65 @@
+{
+  "phases": [
+    {
+      "end_ns": 1795061346638276444,
+      "error_request_count": 0,
+      "error_summary": [],
+      "metrics_csv": "phases/warmup/profile_export_aiperf.csv",
+      "metrics_json": "phases/warmup/profile_export_aiperf.json",
+      "phase_index": 0,
+      "phase_kind": "warmup",
+      "phase_name": "warmup",
+      "profiling_index": null,
+      "server_metrics_json": "phases/warmup/server_metrics.json",
+      "start_ns": 1795061279659772269,
+      "successful_request_count": 40,
+      "total_request_count": 40,
+      "was_cancelled": false
+    },
+    {
+      "end_ns": 1795061765424851635,
+      "error_request_count": 286,
+      "error_summary": [
+        {
+          "count": 1,
+          "error_details": {
+            "cause": null,
+            "cause_chain": [
+              "ServerDisconnectedError"
+            ],
+            "code": null,
+            "details": null,
+            "message": "ServerDisconnectedError('Server disconnected')",
+            "type": "ServerDisconnectedError"
+          }
+        },
+        {
+          "count": 285,
+          "error_details": {
+            "cause": "CancelledError()",
+            "cause_chain": [
+              "TimeoutError",
+              "CancelledError"
+            ],
+            "code": null,
+            "details": null,
+            "message": "TimeoutError()",
+            "type": "TimeoutError"
+          }
+        }
+      ],
+      "metrics_csv": "phases/profiling/profile_export_aiperf.csv",
+      "metrics_json": "phases/profiling/profile_export_aiperf.json",
+      "phase_index": 1,
+      "phase_kind": "profiling",
+      "phase_name": "profiling",
+      "profiling_index": 0,
+      "server_metrics_json": "phases/profiling/server_metrics.json",
+      "start_ns": 1795061346640742189,
+      "successful_request_count": 314,
+      "total_request_count": 600,
+      "was_cancelled": false
+    }
+  ],
+  "schema_version": 1
+}

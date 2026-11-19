@@ -1,0 +1,9 @@
+config	rpm	status	profile_dir	note	flags
+00_baseline.sh	120	ok	results/task3/rpm120/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	180	ok	results/task3/rpm180/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	240	ok	results/task3/rpm240/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	30	ok	results/task3/rpm30/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	360	ok	results/task3/rpm360/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	480	ok	results/task3/rpm480/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	60	ok	results/task3/rpm60/profile		00_baseline.sh --no-enable-prefix-caching
+00_baseline.sh	720	ok	results/task3/rpm720/profile		00_baseline.sh --no-enable-prefix-caching

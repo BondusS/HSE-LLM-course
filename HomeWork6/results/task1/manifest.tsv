@@ -1,0 +1,10 @@
+config	status	profile_dir	note
+00_baseline.sh	ok	results/task1/00_baseline/profile	
+01_narrow.sh	ok	results/task1/01_narrow/profile	
+02_wide.sh	ok	results/task1/02_wide/profile	
+03_small_chunks.sh	ok	results/task1/03_small_chunks/profile	
+04_no_prefix_cache.sh	ok	results/task1/04_no_prefix_cache/profile	
+05_enforce_eager.sh	ok	results/task1/05_enforce_eager/profile	
+06_spec_ngram.sh	ok	results/task1/06_spec_ngram/profile	
+07_spec_draft.sh	ok	results/task1/07_spec_draft/profile	
+08_spec_draft_k3.sh	ok	results/task1/08_spec_draft_k3/profile	

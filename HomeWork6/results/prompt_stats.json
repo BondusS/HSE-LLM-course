@@ -1,0 +1,22 @@
+{
+  "records": 640,
+  "empty_lines": 0,
+  "file_bytes": 4207713,
+  "messages_min": 1,
+  "messages_max": 51,
+  "chars_min": 135,
+  "chars_p50": 1881,
+  "chars_p90": 13145,
+  "chars_p99": 31390,
+  "chars_max": 39257,
+  "token_source": "tokenizer",
+  "tokens_min": 2,
+  "tokens_p50": 2,
+  "tokens_p90": 2,
+  "tokens_p99": 2,
+  "tokens_max": 2,
+  "context_limit": 40960,
+  "generation_tokens": 512,
+  "over_context": 0,
+  "over_32768": 0
+}

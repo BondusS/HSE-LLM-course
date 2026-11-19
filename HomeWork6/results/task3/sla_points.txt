@@ -1,0 +1,2 @@
+max_pass_rpm=
+first_fail_rpm=30
